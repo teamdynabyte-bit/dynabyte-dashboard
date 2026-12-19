@@ -25,7 +25,7 @@ th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--bd);vertica
 th{font-size:12px;color:var(--mut);background:var(--bg)}
 tr.od td{background:rgba(220,38,38,.07)}tr.bl td{background:rgba(217,119,6,.08)}
 select,input,textarea{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:7px;padding:5px 7px;max-width:100%}
-td input.t{width:100%;border-color:transparent;background:transparent}td input.t:hover,td input.t:focus{border-color:var(--bd);background:var(--card)}
+td input.t,td textarea.t{width:100%;border-color:transparent;background:transparent}td input.t:hover,td input.t:focus,td textarea.t:hover,td textarea.t:focus{border-color:var(--bd);background:var(--card)}textarea.t{resize:none;overflow:hidden;display:block;min-height:36px;line-height:1.35}
 .st{font-weight:600}.st.Done{color:var(--ok)}.st.Blocked{color:var(--bad)}.st[class*=progress]{color:var(--blue)}
 .tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
 .btn{background:var(--pri);color:#fff;border:0;border-radius:8px;padding:7px 14px;cursor:pointer;font:inherit}
@@ -35,7 +35,27 @@ td input.t{width:100%;border-color:transparent;background:transparent}td input.t
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;align-items:start}
 .col .card{margin-bottom:8px;padding:10px}.col h3{display:flex;justify-content:space-between}
 .small{font-size:12px;color:var(--mut)}.empty{padding:30px;text-align:center;color:var(--mut)}
-@media(max-width:700px){main{padding:10px}.hide-m{display:none}}
+button,select,input,textarea{min-height:36px}
+nav{overflow-x:auto;flex-wrap:nowrap;max-width:100%;-webkit-overflow-scrolling:touch}nav button{white-space:nowrap}
+@media(max-width:700px){
+body{font-size:15px}main{padding:10px}header{padding:8px 10px;gap:8px}h1{font-size:15px}
+select,input,textarea{font-size:16px;min-height:42px}.btn{min-height:42px}
+.kpis{grid-template-columns:repeat(2,1fr)}.kpi b{font-size:24px}
+.people{grid-template-columns:1fr}
+.tools>*{flex:1 1 140px}
+table.tt{border:0;background:none;border-radius:0}table.tt thead{display:none}
+table.tt,table.tt tbody,table.tt tr,table.tt td{display:block;width:100%}
+table.tt tr{background:var(--card);border:1px solid var(--bd);border-radius:12px;margin-bottom:10px;padding:8px 10px}
+table.tt tr.od{border-left:4px solid var(--bad)}table.tt tr.bl{border-left:4px solid var(--warn)}
+table.tt td{border:0;padding:4px 0;display:flex;align-items:center;gap:8px;background:none!important}
+table.tt td::before{content:attr(data-label);flex:0 0 68px;color:var(--mut);font-size:12px}
+table.tt td[data-label=""]::before{display:none}
+table.tt td>input,table.tt td>select,table.tt td>textarea{flex:1;min-width:0}
+table.tt td input.t,table.tt td textarea.t{border-color:var(--bd);background:var(--card)}
+table.tt td[data-label=Task] textarea{font-weight:600}
+.hide-m{display:flex!important}
+.cols{grid-template-columns:1fr}
+}
 </style></head><body>
 <header><h1>📊 DynaByte Dashboard</h1><nav id="nav"></nav><span style="margin-left:auto;display:flex;gap:8px;align-items:center"><span id="sync" class="small">Loading…</span><span id="me" class="small"></span><button id="imp" class="btn g" style="display:none">Import</button><button id="out" class="btn g" style="display:none">Sign out</button></span></header>
 <main id="main"></main>
@@ -59,7 +79,7 @@ function mkNav(){const n=$("#nav");n.replaceChildren(...TABS.filter(x=>x[0]!=="s
 function bar(list){const c=s=>list.filter(t=>t.status===s).length,n=list.length||1;return h("div",{cls:"bar"},h("i",{cls:"d",style:`width:${c("Done")/n*100}%`}),h("i",{cls:"p",style:`width:${c("In progress")/n*100}%`}),h("i",{cls:"b",style:`width:${c("Blocked")/n*100}%`}),h("i",{cls:"n",style:`width:${c("Not started")/n*100}%`}))}
 function statusSel(t){const s=h("select",{cls:"st "+t.status.replace(/ /g,""),on:{change:e=>save("tasks",t.id,{status:e.target.value})}},STATUS.map(x=>h("option",{value:x},x)));s.value=t.status;return s}
 function ownerSel(t){const s=h("select",{on:{change:e=>save("tasks",t.id,{owner:e.target.value})}},PEOPLE.map(p=>h("option",{value:p[0]},p[0])));s.value=t.owner;return s}
-function cellText(t,f,ph){return h("input",{cls:"t",value:t[f]||"",placeholder:ph||"",on:{change:e=>save("tasks",t.id,{[f]:e.target.value})}})}
+function cellText(t,f,ph){if(f==="task"||f==="note")return h("textarea",{cls:"t",rows:"1",value:t[f]||"",placeholder:ph||"",on:{change:e=>save("tasks",t.id,{[f]:e.target.value})}});return h("input",{cls:"t",value:t[f]||"",placeholder:ph||"",on:{change:e=>save("tasks",t.id,{[f]:e.target.value})}})}
 function dateIn(t){return h("input",{type:"date",value:t.deadline||"",on:{change:e=>save("tasks",t.id,{deadline:e.target.value})}})}
 function taskTable(list,cols){if(isAdmin)cols=[...cols,"✕"];const th=h("tr",{},cols.map(c=>h("th",{},c)));const rows=list.map(t=>{const cells={Client:h("td",{},cellText(t,"client")),Task:h("td",{},cellText(t,"task")),Owner:h("td",{},ownerSel(t)),Status:h("td",{},statusSel(t)),Deadline:h("td",{},dateIn(t)),Note:h("td",{cls:"hide-m"},cellText(t,"note","Note")),"✕":h("td",{},h("button",{cls:"btn g",title:"Delete task",on:{click:()=>{if(confirm("Delete this task?\n"+t.task))db.doc("tasks/"+t.id).delete().catch(e=>{$("#sync").textContent="Delete failed: "+e.message})}}},"✕"))};return h("tr",{cls:isOD(t)?"od":t.status==="Blocked"?"bl":""},cols.map(c=>cells[c]))});return h("table",{},h("thead",{},th),h("tbody",{},rows.length?rows:h("tr",{},h("td",{colspan:cols.length,cls:"empty"},"No tasks"))))}
 function addTask(owner){const m=h("div",{style:"position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:20"});const cl=h("input",{list:"cl",placeholder:"Client"}),tk=h("input",{placeholder:"Task",style:"width:100%"}),ow=h("select",{},PEOPLE.map(p=>h("option",{value:p[0]},p[0])));ow.value=owner||who||PEOPLE[0][0];const dl=h("datalist",{id:"cl"},clientsList().map(c=>h("option",{value:c})));
@@ -96,12 +116,14 @@ h("table",{},h("thead",{},h("tr",{},["Email","Name","Role",""].map(x=>h("th",{},
 h("h2",{},"Team people (used for task owners)"),h("p",{cls:"small"},"Removing a person does not delete their tasks; reassign them first."),
 h("div",{cls:"tools"},pn,pr,h("button",{cls:"btn",on:{click:addP}},"+ Add person")),
 h("table",{},h("thead",{},h("tr",{},["Name","Role",""].map(x=>h("th",{},x)))),h("tbody",{},PEOPLE.map(p=>h("tr",{},h("td",{},p[0]),h("td",{},p[1]),h("td",{},h("button",{cls:"btn g",on:{click:()=>{if(confirm("Remove "+p[0]+" from the list?"))savePeople(PEOPLE.filter(x=>x[0]!==p[0]))}}},"Remove")))))))}
-function render(){mkNav();const v={overview:vOverview,person:vPerson,board:vBoard,clients:vClients,all:vAll,targets:vTargets,settings:vSettings}[tab];const a=document.activeElement;if(a&&a.matches("input,textarea")&&$("#main").contains(a))return;$("#main").replaceChildren(v())}
+function render(){mkNav();const v={overview:vOverview,person:vPerson,board:vBoard,clients:vClients,all:vAll,targets:vTargets,settings:vSettings}[tab];const a=document.activeElement;if(a&&a.matches("input,textarea")&&$("#main").contains(a))return;$("#main").replaceChildren(v());document.querySelectorAll("#main table").forEach(t=>{const hs=[...t.querySelectorAll("thead th")].map(x=>x.textContent);t.classList.add("tt");t.querySelectorAll("tbody tr").forEach(tr=>[...tr.children].forEach((td,i)=>td.dataset.label=hs[i]==="✕"?"":(hs[i]||"")))});fit();setTimeout(fit,80)}
+function fit(){document.querySelectorAll("#main textarea.t").forEach(a=>{a.style.height="auto";a.style.height=(a.scrollHeight+2)+"px"})}
+addEventListener("resize",fit);
 function sub(coll,set){db.collection(coll).onSnapshot(s=>{set(s.docs.map(d=>({id:d.id,...d.data()})));$("#sync").textContent="● Live";render()},e=>{$("#sync").textContent="Error: "+e.message})}
 function gate(msg,btn){$("#main").replaceChildren(h("div",{cls:"card",style:"max-width:420px;margin:60px auto;text-align:center;display:grid;gap:12px"},h("b",{},"DynaByte Team Dashboard"),h("div",{cls:"small"},msg||"Sign in with your approved Google account."),btn===false?"":h("button",{cls:"btn",on:{click:()=>firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e=>gate("Sign-in failed: "+e.message))}},"Sign in with Google")))}
 function start(){db=firebase.firestore();let ok=false;const fail=e=>{if(e.code==="permission-denied"){gate("This email ("+firebase.auth().currentUser.email+") is not approved. Sign out and use your approved email, or ask Tufazzal.",false);$("#main").firstChild.append(h("button",{cls:"btn g",on:{click:()=>firebase.auth().signOut()}},"Sign out"))}else $("#sync").textContent="Error: "+e.message};
 const sub2=(coll,set)=>db.collection(coll).onSnapshot(s=>{set(s.docs.map(d=>({id:d.id,...d.data()})));$("#sync").textContent="● Live";render()},fail);const em=firebase.auth().currentUser.email.toLowerCase();
-sub2("members",x=>{members=x;const me=x.find(m=>m.id===em);const was=isAdmin;isAdmin=!!me&&me.role==="admin";$("#imp").style.display=isAdmin?"":"none";if(was!==isAdmin&&tab==="settings"&&!isAdmin)tab="overview"});
+sub2("members",x=>{members=x;const me=x.find(m=>m.id===em);const was=isAdmin;isAdmin=!!me&&me.role==="admin";$("#imp").style.display=isAdmin?"":"none";if(me&&!who){const p=PEOPLE.find(p=>p[0].toLowerCase()===(me.name||"").split(" ")[0].toLowerCase());if(p){who=p[0];tab="person"}}if(was!==isAdmin&&tab==="settings"&&!isAdmin)tab="overview"});
 db.doc("settings/people").onSnapshot(d=>{if(d.exists&&d.data().list&&d.data().list.length)PEOPLE=d.data().list.map(p=>[p.n,p.r||""]);render()},fail);
 sub2("tasks",x=>tasks=x);sub2("targets",x=>targets=x)}
 async function doImport(f){const j=JSON.parse(await f.text());if(!confirm("Import "+Object.keys(j.tasks||{}).length+" tasks and "+Object.keys(j.targets||{}).length+" targets? Existing items with the same id are overwritten."))return;let b=db.batch(),n=0;for(const c of["tasks","targets"])for(const id in j[c]||{}){b.set(db.doc(c+"/"+id),{...j[c][id],updated:new Date().toISOString()});if(++n%400===0){await b.commit();b=db.batch()}}await b.commit();alert("Imported "+n+" items")}
