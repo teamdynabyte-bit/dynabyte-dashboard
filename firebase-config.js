@@ -1,8 +1,7 @@
-// Paste your Firebase web config here (Firebase console > Project settings > Your apps).
-// This is NOT a secret: access is protected by the login + Firestore rules.
+// Firebase web config. NOT a secret: access is protected by Google login + Firestore rules (email allowlist).
 window.FIREBASE_CONFIG = {
-  apiKey: "PASTE_API_KEY",
-  authDomain: "PASTE_PROJECT.firebaseapp.com",
-  projectId: "PASTE_PROJECT",
-  appId: "PASTE_APP_ID"
+  apiKey: "AIzaSyDTyCjiurcPoiJffZbs3SDqQMhDUmgMvv4",
+  authDomain: "dynabyte-dashboard.firebaseapp.com",
+  projectId: "dynabyte-dashboard",
+  appId: "1:755123683435:web:e8004b34b1a081fc98312e"
 };
