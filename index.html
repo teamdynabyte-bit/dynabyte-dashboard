@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DynaByte Team Dashboard</title>
+<meta name="robots" content="noindex"><meta name="claude:search" content="A shared team task dashboard for a digital agency. People see an overview, per-person task lists, a status board, client progress and monthly content targets, and edit status, owner and deadline inline. Looks like a Trello or Asana style tracker. Overdue and blocked tasks are highlighted.">
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1b2033;--mut:#6b7289;--bd:#e4e7f0;--pri:#4f46e5;--ok:#16a34a;--warn:#d97706;--bad:#dc2626;--blue:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#10131c;--card:#181c28;--tx:#e8eaf3;--mut:#9aa1b8;--bd:#2a3042;--pri:#818cf8}}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--tx)}
+header{display:flex;align-items:center;gap:16px;padding:12px 20px;background:var(--card);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:5;flex-wrap:wrap}
+h1{font-size:17px;margin:0}nav{display:flex;gap:4px;flex-wrap:wrap}
+nav button{border:0;background:none;padding:7px 12px;border-radius:8px;color:var(--mut);font:inherit;cursor:pointer}
+nav button.on{background:var(--pri);color:#fff}
+main{padding:20px;max-width:1280px;margin:auto}
+.grid{display:grid;gap:14px}.kpis{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px}
+.kpi b{display:block;font-size:28px}.kpi span{color:var(--mut);font-size:12px}
+h2{font-size:15px;margin:22px 0 10px}h3{font-size:13px;margin:0 0 8px}
+.bar{height:8px;border-radius:5px;background:var(--bd);overflow:hidden;display:flex}.bar i{display:block;height:100%}
+.d{background:var(--ok)}.p{background:var(--blue)}.n{background:#9aa1b8}.b{background:var(--bad)}
+.people{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.person{cursor:pointer}.person:hover{border-color:var(--pri)}.role{color:var(--mut);font-size:12px}
+.row{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--mut);margin-top:6px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--bd);border-radius:12px;overflow:hidden}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--bd);vertical-align:top}
+th{font-size:12px;color:var(--mut);background:var(--bg)}
+tr.od td{background:rgba(220,38,38,.07)}tr.bl td{background:rgba(217,119,6,.08)}
+select,input,textarea{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:7px;padding:5px 7px;max-width:100%}
+td input.t{width:100%;border-color:transparent;background:transparent}td input.t:hover,td input.t:focus{border-color:var(--bd);background:var(--card)}
+.st{font-weight:600}.st.Done{color:var(--ok)}.st.Blocked{color:var(--bad)}.st[class*=progress]{color:var(--blue)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.btn{background:var(--pri);color:#fff;border:0;border-radius:8px;padding:7px 14px;cursor:pointer;font:inherit}
+.btn.g{background:var(--card);color:var(--tx);border:1px solid var(--bd)}
+.tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:11px;background:var(--bd)}
+.tag.bad{background:rgba(220,38,38,.15);color:var(--bad)}.tag.warn{background:rgba(217,119,6,.15);color:var(--warn)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;align-items:start}
+.col .card{margin-bottom:8px;padding:10px}.col h3{display:flex;justify-content:space-between}
+.small{font-size:12px;color:var(--mut)}.empty{padding:30px;text-align:center;color:var(--mut)}
+@media(max-width:700px){main{padding:10px}.hide-m{display:none}}
+</style></head><body>
+<header><h1>📊 DynaByte Dashboard</h1><nav id="nav"></nav><span style="margin-left:auto;display:flex;gap:8px;align-items:center"><span id="sync" class="small">Loading…</span><span id="me" class="small"></span><button id="imp" class="btn g" style="display:none">Import</button><button id="out" class="btn g" style="display:none">Sign out</button></span></header>
+<main id="main"></main>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script>
+const PEOPLE=[["Foysal","Shopify developer"],["Rahi","WordPress developer"],["Tufayel","SEO"],["Jisun","Blogs & social posts"],["Moriom","Graphics & book writer"],["Tufazzal","Operations & web head"],["Waliullah","Designer & social head"],["Sabbir","Ads & outreach"],["Numan","Video editor"]];
+const STATUS=["Not started","In progress","Blocked","Done"];
+const TABS=[["overview","Overview"],["person","By person"],["board","Board"],["clients","Clients"],["targets","Content targets"],["all","All tasks"]];
+let db=null,tasks=[],targets=[],tab="overview",who="",fClient="",fStatus="",fOwner="";
+try{who=localStorage.getItem("who")||""}catch(e){}
+const $=s=>document.querySelector(s);
+function h(t,a,...k){const e=document.createElement(t);for(const x in a||{}){if(x==="on")for(const ev in a.on)e.addEventListener(ev,a.on[ev]);else if(x==="cls")e.className=a[x];else if(x==="value")e.value=a[x];else e.setAttribute(x,a[x])}for(const c of k.flat())if(c!=null)e.append(c.nodeType?c:document.createTextNode(c));return e}
+const today=()=>new Date().toISOString().slice(0,10);
+const isOD=t=>t.deadline&&t.deadline<today()&&t.status!=="Done";
+const clientsList=()=>[...new Set(tasks.map(t=>t.client).filter(Boolean))].sort();
+function save(coll,id,patch){if(!db)return;patch.updated=new Date().toISOString();db.doc(coll+"/"+id).update(patch).catch(e=>{$("#sync").textContent="Save failed: "+e.message})}
+function mkNav(){const n=$("#nav");n.replaceChildren(...TABS.map(([k,l])=>h("button",{cls:tab===k?"on":"",on:{click:()=>{tab=k;render()}}},l)))}
+function bar(list){const c=s=>list.filter(t=>t.status===s).length,n=list.length||1;return h("div",{cls:"bar"},h("i",{cls:"d",style:`width:${c("Done")/n*100}%`}),h("i",{cls:"p",style:`width:${c("In progress")/n*100}%`}),h("i",{cls:"b",style:`width:${c("Blocked")/n*100}%`}),h("i",{cls:"n",style:`width:${c("Not started")/n*100}%`}))}
+function statusSel(t){const s=h("select",{cls:"st "+t.status.replace(/ /g,""),on:{change:e=>save("tasks",t.id,{status:e.target.value})}},STATUS.map(x=>h("option",{value:x},x)));s.value=t.status;return s}
+function ownerSel(t){const s=h("select",{on:{change:e=>save("tasks",t.id,{owner:e.target.value})}},PEOPLE.map(p=>h("option",{value:p[0]},p[0])));s.value=t.owner;return s}
+function cellText(t,f,ph){return h("input",{cls:"t",value:t[f]||"",placeholder:ph||"",on:{change:e=>save("tasks",t.id,{[f]:e.target.value})}})}
+function dateIn(t){return h("input",{type:"date",value:t.deadline||"",on:{change:e=>save("tasks",t.id,{deadline:e.target.value})}})}
+function taskTable(list,cols){const th=h("tr",{},cols.map(c=>h("th",{},c)));const rows=list.map(t=>{const cells={Client:h("td",{},cellText(t,"client")),Task:h("td",{},cellText(t,"task")),Owner:h("td",{},ownerSel(t)),Status:h("td",{},statusSel(t)),Deadline:h("td",{},dateIn(t)),Note:h("td",{cls:"hide-m"},cellText(t,"note","Note"))};return h("tr",{cls:isOD(t)?"od":t.status==="Blocked"?"bl":""},cols.map(c=>cells[c]))});return h("table",{},h("thead",{},th),h("tbody",{},rows.length?rows:h("tr",{},h("td",{colspan:cols.length,cls:"empty"},"No tasks"))))}
+function addTask(owner){const m=h("div",{style:"position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:20"});const cl=h("input",{list:"cl",placeholder:"Client"}),tk=h("input",{placeholder:"Task",style:"width:100%"}),ow=h("select",{},PEOPLE.map(p=>h("option",{value:p[0]},p[0])));ow.value=owner||who||PEOPLE[0][0];const dl=h("datalist",{id:"cl"},clientsList().map(c=>h("option",{value:c})));
+const go=()=>{if(!tk.value.trim()||!db)return;const id="t"+Date.now().toString(36);db.doc("tasks/"+id).set({client:cl.value,task:tk.value.trim(),owner:ow.value,status:"Not started",deadline:"",note:"",updated:new Date().toISOString()}).catch(e=>{$("#sync").textContent="Save failed: "+e.message});m.remove()};
+m.append(h("div",{cls:"card",style:"width:min(420px,92vw);display:grid;gap:10px"},h("b",{},"New task"),cl,dl,tk,ow,h("div",{style:"display:flex;gap:8px;justify-content:flex-end"},h("button",{cls:"btn g",on:{click:()=>m.remove()}},"Cancel"),h("button",{cls:"btn",on:{click:go}},"Add"))));document.body.append(m);tk.focus()}
+function filters(){const mk=(v,opts,set,all)=>{const s=h("select",{on:{change:e=>{set(e.target.value);render()}}},h("option",{value:""},all),opts.map(o=>h("option",{value:o},o)));s.value=v;return s};return[mk(fOwner,PEOPLE.map(p=>p[0]),v=>fOwner=v,"All people"),mk(fClient,clientsList(),v=>fClient=v,"All clients"),mk(fStatus,STATUS,v=>fStatus=v,"All statuses")]}
+function filtered(){return tasks.filter(t=>(!fOwner||t.owner===fOwner)&&(!fClient||t.client===fClient)&&(!fStatus||t.status===fStatus))}
+function vOverview(){const open=tasks.filter(t=>t.status!=="Done"),od=tasks.filter(isOD),bl=tasks.filter(t=>t.status==="Blocked"),nd=open.filter(t=>!t.deadline);
+const k=(n,l,c)=>h("div",{cls:"card kpi"},h("b",{style:c?`color:var(${c})`:""},n),h("span",{},l));
+const done=tasks.length-open.length;
+return h("div",{},h("div",{cls:"grid kpis"},k(tasks.length,"Total tasks"),k(open.length,"Open"),k(done+" ("+Math.round(done/(tasks.length||1)*100)+"%)","Done","--ok"),k(tasks.filter(t=>t.status==="In progress").length,"In progress","--blue"),k(od.length,"Overdue","--bad"),k(bl.length,"Blocked","--warn"),k(nd.length,"Open, no deadline","--warn")),
+h("h2",{},"Team workload (green=done, blue=in progress, red=blocked, grey=not started)"),
+h("div",{cls:"grid people"},PEOPLE.map(([n,r])=>{const l=tasks.filter(t=>t.owner===n),o=l.filter(t=>t.status!=="Done");return h("div",{cls:"card person",on:{click:()=>{who=n;try{localStorage.setItem("who",n)}catch(e){};tab="person";render()}}},h("b",{},n),h("div",{cls:"role"},r),h("div",{style:"height:8px"}),bar(l),h("div",{cls:"row"},h("span",{},o.length+" open / "+l.length),h("span",{},l.filter(isOD).length?h("span",{cls:"tag bad"},l.filter(isOD).length+" overdue"):"")))})),
+od.length||bl.length?[h("h2",{},"⚠ Needs attention"),taskTable([...od,...bl.filter(t=>!isOD(t))],["Client","Task","Owner","Status","Deadline"])]:h("p",{cls:"small"},"No overdue or blocked tasks. Tip: set a deadline on tasks so overdue tracking works."))}
+function vPerson(){const n=who||PEOPLE[0][0];const l=tasks.filter(t=>t.owner===n);const s=h("select",{on:{change:e=>{who=e.target.value;try{localStorage.setItem("who",who)}catch(x){};render()}}},PEOPLE.map(p=>h("option",{value:p[0]},p[0]+" — "+p[1])));s.value=n;
+const order={"In progress":0,"Blocked":1,"Not started":2,"Done":3};l.sort((a,b)=>order[a.status]-order[b.status]);
+return h("div",{},h("div",{cls:"tools"},s,h("button",{cls:"btn",on:{click:()=>addTask(n)}},"+ Add task"),h("span",{cls:"small"},l.filter(t=>t.status!=="Done").length+" open of "+l.length)),bar(l),h("div",{style:"height:12px"}),taskTable(l,["Client","Task","Status","Deadline","Note"]))}
+function vBoard(){const l=filtered();return h("div",{},h("div",{cls:"tools"},filters(),h("button",{cls:"btn",on:{click:()=>addTask(fOwner)}},"+ Add task")),h("div",{cls:"cols"},STATUS.map(s=>{const c=l.filter(t=>t.status===s);return h("div",{cls:"col"},h("h3",{},s,h("span",{cls:"tag"},c.length)),c.map(t=>h("div",{cls:"card"},h("div",{},h("b",{},t.client||"—")),h("div",{},t.task),h("div",{cls:"small"},t.owner+(t.deadline?" · "+t.deadline:"")+(isOD(t)?" · OVERDUE":"")),statusSel(t))))}))) }
+function vClients(){const cl=clientsList();return h("div",{cls:"grid people"},cl.map(c=>{const l=tasks.filter(t=>t.client===c),o=l.filter(t=>t.status!=="Done");return h("div",{cls:"card person",on:{click:()=>{fClient=c;fOwner="";fStatus="";tab="all";render()}}},h("b",{},c),h("div",{style:"height:8px"}),bar(l),h("div",{cls:"row"},h("span",{},o.length+" open / "+l.length+" tasks"),h("span",{},[...new Set(o.map(t=>t.owner))].join(", "))),l.filter(isOD).length?h("span",{cls:"tag bad"},l.filter(isOD).length+" overdue"):"",l.filter(t=>t.status==="Blocked").length?h("span",{cls:"tag warn"},"blocked"):"")}))}
+function vAll(){return h("div",{},h("div",{cls:"tools"},filters(),h("button",{cls:"btn",on:{click:()=>addTask(fOwner)}},"+ Add task"),h("button",{cls:"btn g",on:{click:()=>{fOwner=fClient=fStatus="";render()}}},"Clear filters")),taskTable(filtered(),["Client","Task","Owner","Status","Deadline","Note"]))}
+function vTargets(){const tot=targets.reduce((a,t)=>a+(+t.target||0),0),dn=targets.reduce((a,t)=>a+(+t.done||0),0);
+const owners=[...new Set(targets.map(t=>t.owner))];
+return h("div",{},h("p",{},h("b",{},"Monthly content: "+dn+" / "+tot+" done ("+Math.round(dn/(tot||1)*100)+"%)"),h("span",{cls:"small"}," — only change the Done number.")),
+owners.map(o=>{const l=targets.filter(t=>t.owner===o);return[h("h2",{},o+" — "+l.reduce((a,t)=>a+(+t.done||0),0)+" / "+l.reduce((a,t)=>a+(+t.target||0),0)),h("table",{},h("thead",{},h("tr",{},["Client","Type","Target","Done","Remaining","%","Note"].map(x=>h("th",{},x)))),h("tbody",{},l.map(t=>{const d=+t.done||0,tg=+t.target||0;return h("tr",{},h("td",{},t.client),h("td",{},t.type),h("td",{},tg),h("td",{},h("input",{type:"number",min:0,value:d,style:"width:70px",on:{change:e=>save("targets",t.id,{done:Math.max(0,+e.target.value||0)})}})),h("td",{},Math.max(0,tg-d)),h("td",{},Math.round(d/(tg||1)*100)+"%"),h("td",{cls:"small"},t.note||""))})))]}))}
+function render(){mkNav();const v={overview:vOverview,person:vPerson,board:vBoard,clients:vClients,all:vAll,targets:vTargets}[tab];const a=document.activeElement;if(a&&a.matches("input,textarea")&&$("#main").contains(a))return;$("#main").replaceChildren(v())}
+function sub(coll,set){db.collection(coll).onSnapshot(s=>{set(s.docs.map(d=>({id:d.id,...d.data()})));$("#sync").textContent="● Live";render()},e=>{$("#sync").textContent="Error: "+e.message})}
+function gate(msg,btn){$("#main").replaceChildren(h("div",{cls:"card",style:"max-width:420px;margin:60px auto;text-align:center;display:grid;gap:12px"},h("b",{},"DynaByte Team Dashboard"),h("div",{cls:"small"},msg||"Sign in with your approved Google account."),btn===false?"":h("button",{cls:"btn",on:{click:()=>firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e=>gate("Sign-in failed: "+e.message))}},"Sign in with Google")))}
+function start(){db=firebase.firestore();let ok=false;const fail=e=>{if(e.code==="permission-denied"){gate("This email ("+firebase.auth().currentUser.email+") is not approved. Sign out and use your approved email, or ask Tufazzal.",false);$("#main").firstChild.append(h("button",{cls:"btn g",on:{click:()=>firebase.auth().signOut()}},"Sign out"))}else $("#sync").textContent="Error: "+e.message};
+const sub2=(coll,set)=>db.collection(coll).onSnapshot(s=>{set(s.docs.map(d=>({id:d.id,...d.data()})));$("#sync").textContent="● Live";render()},fail);sub2("tasks",x=>tasks=x);sub2("targets",x=>targets=x)}
+async function doImport(f){const j=JSON.parse(await f.text());if(!confirm("Import "+Object.keys(j.tasks||{}).length+" tasks and "+Object.keys(j.targets||{}).length+" targets? Existing items with the same id are overwritten."))return;let b=db.batch(),n=0;for(const c of["tasks","targets"])for(const id in j[c]||{}){b.set(db.doc(c+"/"+id),{...j[c][id],updated:new Date().toISOString()});if(++n%400===0){await b.commit();b=db.batch()}}await b.commit();alert("Imported "+n+" items")}
+(()=>{if(!window.FIREBASE_CONFIG||FIREBASE_CONFIG.apiKey.startsWith("PASTE")){$("#main").textContent="Setup needed: paste your Firebase config into firebase-config.js";return}
+firebase.initializeApp(FIREBASE_CONFIG);const a=firebase.auth();$("#out").onclick=()=>a.signOut();
+const inp=h("input",{type:"file",accept:".json",style:"display:none",on:{change:e=>e.target.files[0]&&doImport(e.target.files[0])}});document.body.append(inp);$("#imp").onclick=()=>inp.click();
+a.onAuthStateChanged(u=>{if(!u){db=null;tasks=[];targets=[];$("#me").textContent="";$("#out").style.display=$("#imp").style.display="none";$("#sync").textContent="";gate();return}
+$("#me").textContent=u.email;$("#out").style.display=$("#imp").style.display="";$("#sync").textContent="Loading…";start()})})();
+</script></body></html>
