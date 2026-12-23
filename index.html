@@ -90,7 +90,7 @@ header.top{border-bottom:0;box-shadow:0 1px 0 var(--bd);position:sticky}header.t
 .bar{height:9px}.bar i.p{background:linear-gradient(90deg,#00c2ff,#0015ff)}
 select.pr.High{color:var(--bad);font-weight:600}select.pr.Low{color:var(--mut)}
 textarea.late{border-color:var(--bd)!important}textarea.late.need{border-color:var(--bad)!important;background:rgba(220,38,38,.06)!important}
-tr.need td{background:rgba(220,38,38,.1)!important}
+tr.need td{background:rgba(220,38,38,.045)!important}
 
 html[data-theme=dark]{color-scheme:dark;--bg:#0c0e1d;--card:#15192c;--tx:#e9ebf7;--mut:#9aa1c4;--bd:#262b45;--pri:#8f86ff;--soft:#242052}
 body{font-size:14.5px;line-height:1.55;letter-spacing:.005em}main{padding:28px 32px;max-width:1260px}
@@ -135,7 +135,7 @@ body{background:radial-gradient(1200px 500px at 85% -10%,rgba(58,44,255,.07),tra
 .stat span{font-weight:700;font-size:13px;color:var(--tx)}
 .hero{padding:30px 34px;border-radius:24px}.hero h1{font-size:34px;font-weight:800;letter-spacing:-.02em}
 h2{font-size:18px;font-weight:800;letter-spacing:-.01em}h3{font-weight:700}
-.ni{padding:11px 12px;font-size:14.5px;transition:transform .12s,background .12s}.ni:hover{transform:translateX(3px)}
+.ni{padding:8px 12px;font-size:14px;transition:background .12s}.sh{margin:12px 8px 4px}.brand{margin-bottom:12px}
 .btn{font-weight:600;border-radius:10px;transition:transform .12s,box-shadow .12s}.btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(58,44,255,.32)}.btn.g:hover{box-shadow:0 4px 12px rgba(20,20,80,.12)}
 .tc{border-radius:16px}.tc-title{font-size:16px;font-weight:700}.bc{border-radius:14px}
 .chip{font-weight:600}.col{border-radius:20px}.col h3{font-weight:800}
@@ -147,6 +147,9 @@ table{box-shadow:0 8px 28px rgba(20,20,80,.06)}th{font-weight:800}
 .nc-b{white-space:pre-wrap;font-size:17px;line-height:1.85}.nc-b.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .nc-f{display:flex;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}.nc-more{color:var(--pri);font-weight:700;font-size:14px}
 @media(max-width:860px){.hero h1{font-size:26px}.nc{padding:16px 16px!important}.nc-t{font-size:19px}.stat b{font-size:30px}}
+tr.od td{background:rgba(220,38,38,.03)}tr.need{box-shadow:inset 4px 0 0 var(--bad)}
+.ni i{font-size:15px}main{padding:26px 30px}
+.tools select{min-width:150px}.empty{font-size:14px}
 </style></head><body>
 <div class="app"><aside id="side"></aside><div class="content"><header class="top"><button id="menu" class="btn g">☰</button><span class="crumb">DynaByte / <b id="crumb">Dashboard</b></span><span class="sp"></span><span id="sync" class="small"></span><button id="theme" class="btn g" title="Light / dark mode">🌙</button><button id="imp" class="btn g" style="display:none">Import</button><span id="me" class="small hide-s"></span><span id="av" class="av"></span><button id="out" class="btn g" style="display:none">Sign out</button></header><main id="main"></main></div></div>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
@@ -160,7 +163,7 @@ const TABS=[["overview","Overview"],["person","By person"],["board","Board"],["c
 let db=null,members=[],tasks=[],targets=[],isAdmin=false,tab="overview",who="",fClient="",fStatus="",fOwner="";
 try{who=localStorage.getItem("who")||""}catch(e){}
 const $=s=>document.querySelector(s);(()=>{let m="light";try{m=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}const ap=v=>{document.documentElement.dataset.theme=v;const b=document.getElementById("theme");if(b)b.textContent=v==="dark"?"☀️":"🌙";try{localStorage.setItem("theme",v)}catch(e){}};ap(m);addEventListener("DOMContentLoaded",()=>{ap(m);document.getElementById("theme").onclick=()=>{m=m==="dark"?"light":"dark";ap(m)}})})();
-function h(t,a,...k){const e=document.createElement(t);for(const x in a||{}){if(x==="on")for(const ev in a.on)e.addEventListener(ev,a.on[ev]);else if(x==="cls")e.className=a[x];else if(x==="value")e.value=a[x];else e.setAttribute(x,a[x])}for(const c of k.flat())if(c!=null)e.append(c.nodeType?c:document.createTextNode(c));return e}
+function h(t,a,...k){const e=document.createElement(t);for(const x in a||{}){if(x==="on")for(const ev in a.on)e.addEventListener(ev,a.on[ev]);else if(x==="cls")e.className=a[x];else if(x==="value")e.value=a[x];else e.setAttribute(x,a[x])}for(const c of k.flat(Infinity))if(c!=null)e.append(c.nodeType?c:document.createTextNode(c));return e}
 const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
 const isOD=t=>t.deadline&&t.deadline<today()&&t.status!=="Done";
 const clientsList=()=>[...new Set(tasks.map(t=>t.client).filter(Boolean))].sort();
@@ -173,7 +176,7 @@ const side=$("#side");side.replaceChildren(...[h("div",{cls:"brand"},h("img",{sr
 h("div",{cls:"sh"},"Workspace"),
 ni("▦","Dashboard",tab==="overview",()=>{tab="overview"}),
 h("button",{cls:"ni"+(tab==="notices"?" on":""),on:{click:go(()=>{tab="notices"})}},h("i",{},"📢"),"Notice Board",unreadN()?h("span",{cls:"nbadge"},unreadN()):""),
-ni("▤","Task Board",tab==="board",()=>{tab="board";fSection=""}),
+ni("▤","Task Board",tab==="board",()=>{tab="board";fSection=fOwner=fClient=fStatus=""}),
 ni("✓","My Tasks",tab==="person",()=>{tab="person";if(meName)who=meName}),
 ni("☻","Employees",tab==="employees"||tab==="emp",()=>{tab="employees"}),
 ni("☰","All tasks",tab==="all"&&!fSection&&!fClient,()=>{tab="all";fSection=fClient=fOwner=fStatus=""}),
@@ -257,9 +260,9 @@ function vEmp(){return personView(emp||PEOPLE[0][0],false)}
 function bcard(t){const [rl,rc]=relDue(t);return h("div",{cls:"bc pr-"+(t.priority||"Medium")+(needExpl(t)?" need":"")},h("div",{cls:"tc-title"},t.task),h("div",{cls:"tc-meta"},h("span",{cls:"chip own"},avatar(t.owner,16),t.owner),h("span",{cls:"chip "+rc},"📅 "+rl),h("span",{cls:"chip pr-"+(t.priority||"Medium")},t.priority||"Medium"),t.selfAdded?h("span",{cls:"chip soft"},"Self-added"):""),statusSel(t))}
 let boardDone=false;
 function vBoard(){const l=filtered(),cols=boardDone?STATUS:STATUS.filter(s=>s!=="Done");
-return h("div",{},h("div",{cls:"tools"},filters(),canAdd()?h("button",{cls:"btn",on:{click:()=>addTask(fOwner)}},"+ Add task"):"",h("button",{cls:"btn g",on:{click:()=>{boardDone=!boardDone;render()}}},(boardDone?"Hide":"Show")+" Done column")),
+return h("div",{},h("div",{cls:"tools"},filters(),canAdd()?h("button",{cls:"btn",on:{click:()=>addTask(fOwner)}},"+ Add task"):"",h("button",{cls:"btn g",on:{click:()=>{boardDone=!boardDone;render()}}},(boardDone?"Hide":"Show")+" Done column"),(fOwner||fClient||fStatus)?h("button",{cls:"btn g",on:{click:()=>{fOwner=fClient=fStatus="";render()}}},"✕ Clear filters"):""),
 h("div",{cls:"cols"},cols.map(s=>{const c=l.filter(t=>t.status===s),cl=[...new Set(c.map(t=>t.client||"No client"))].sort();return h("div",{cls:"col col-"+s.replace(/ /g,"")},h("h3",{},s,h("span",{cls:"tag"},c.length)),
-cl.length?cl.map(x=>{const g=c.filter(t=>(t.client||"No client")===x).sort(sortT);return h("div",{cls:"cg"},h("div",{cls:"cg-h"},x,h("span",{},g.length)),g.map(bcard))}):h("div",{cls:"empty small"},"Nothing here"))})))}
+cl.length?cl.map(x=>{const g=c.filter(t=>(t.client||"No client")===x).sort(sortT);return h("div",{cls:"cg"},h("div",{cls:"cg-h"},x,h("span",{},g.length)),g.map(bcard))}):h("div",{cls:"empty small"},l.length?"Nothing here":((fOwner||fClient||fStatus)?"No tasks match the filters":"Nothing here")))})))}
 function vClients(){const cl=clientsList();return h("div",{cls:"grid people"},cl.map(c=>{const l=tasks.filter(t=>t.client===c),o=l.filter(t=>t.status!=="Done");return h("div",{cls:"card person",on:{click:()=>{fClient=c;fOwner="";fStatus="";tab="all";render()}}},h("b",{},c),h("div",{style:"height:8px"}),bar(l),h("div",{cls:"row"},h("span",{},o.length+" open / "+l.length+" tasks"),h("span",{},[...new Set(o.map(t=>t.owner))].join(", "))),l.filter(isOD).length?h("span",{cls:"tag bad"},l.filter(isOD).length+" overdue"):"",l.filter(t=>t.status==="Blocked").length?h("span",{cls:"tag warn"},"blocked"):"")}))}
 function vAll(){return h("div",{},h("div",{cls:"tools"},filters(),canAdd()?h("button",{cls:"btn",on:{click:()=>addTask(fOwner)}},"+ Add task"):"",h("button",{cls:"btn g",on:{click:()=>{fOwner=fClient=fStatus="";render()}}},"Clear filters")),taskTable(filtered().sort((a,b)=>(a.client||"~").localeCompare(b.client||"~")||sortT(a,b)),["Task","Owner","Status","Priority","Deadline","Note"],true))}
 function vTargets(){const tot=targets.reduce((a,t)=>a+(+t.target||0),0),dn=targets.reduce((a,t)=>a+(+t.done||0),0);
@@ -280,11 +283,11 @@ const byP={};done.forEach(t=>byP[t.owner]=(byP[t.owner]||0)+1);
 return h("div",{},h("div",{cls:"card",style:"margin-bottom:16px;display:flex;gap:14px;flex-wrap:wrap;align-items:center"},h("b",{style:"font-size:18px"},"Monthly completed work"),inp,h("span",{cls:"chip ok",style:"font-size:15px"},done.length+" tasks done"),h("span",{cls:"chip soft",style:"font-size:15px"},cl.length+" clients")),
 done.length?h("div",{cls:"card",style:"margin-bottom:16px"},h("b",{},"By team member: "),Object.entries(byP).sort((a,b)=>b[1]-a[1]).map(([k,v])=>h("span",{cls:"chip",style:"margin:3px"},k+" "+v))):"",
 cards.length?cards:h("div",{cls:"card empty"},"No completed tasks in this month yet. (Tasks show here from the date they are marked Done.)"))}
-const openN=new Set();function vNotices(){const t=h("input",{placeholder:"Notice title"}),b=h("textarea",{rows:"20",placeholder:"Write the notice for the team…",style:"width:100%;min-height:480px;font-size:18px;line-height:1.8;resize:vertical"}),im=h("input",{type:"checkbox"}),pn=h("input",{type:"checkbox"});
-const post=()=>{if(!t.value.trim()||!b.value.trim())return alert("Add a title and a message");db.collection("notices").add({title:t.value.trim(),body:b.value.trim(),important:im.checked,pinned:pn.checked,by:meOwner||"Admin",at:new Date().toISOString()}).then(()=>toast("Notice posted")).catch(e=>alert(e.message));t.value=b.value="";im.checked=pn.checked=false};
+const openN=new Set();let composeOpen=false;function vNotices(){const t=h("input",{placeholder:"Notice title"}),b=h("textarea",{rows:"6",placeholder:"Write the notice for the team…",style:"width:100%;min-height:170px;font-size:16px;line-height:1.7;resize:vertical"}),im=h("input",{type:"checkbox"}),pn=h("input",{type:"checkbox"});
+const post=()=>{if(!t.value.trim()||!b.value.trim())return alert("Add a title and a message");db.collection("notices").add({title:t.value.trim(),body:b.value.trim(),important:im.checked,pinned:pn.checked,by:meOwner||"Admin",at:new Date().toISOString()}).then(()=>toast("Notice posted")).catch(e=>alert(e.message));t.value=b.value="";im.checked=pn.checked=false;composeOpen=false;render()};
 setTimeout(()=>{try{localStorage.setItem(seenKey,new Date().toISOString())}catch(e){}},1500);
 const list=[...notices].sort((a,b)=>(b.pinned?1:0)-(a.pinned?1:0)||b.at.localeCompare(a.at));
-return h("div",{},isAdmin?h("div",{cls:"card",style:"margin-bottom:18px;display:grid;gap:10px"},h("b",{},"Post a notice"),t,b,h("div",{style:"display:flex;gap:16px;flex-wrap:wrap;align-items:center"},h("label",{cls:"small"},im," Important"),h("label",{cls:"small"},pn," Pin to top"),h("button",{cls:"btn",on:{click:post}},"Post notice"))):"",
+return h("div",{},isAdmin?(!composeOpen?h("div",{style:"margin-bottom:18px"},h("button",{cls:"btn",on:{click:()=>{composeOpen=true;render()}}},"＋ New notice")):h("div",{cls:"card",style:"margin-bottom:18px;display:grid;gap:10px"},h("b",{},"New notice"),t,b,h("div",{style:"display:flex;gap:16px;flex-wrap:wrap;align-items:center"},h("label",{cls:"small"},im," Important"),h("label",{cls:"small"},pn," Pin to top"),h("button",{cls:"btn",on:{click:post}},"Post notice"),h("button",{cls:"btn g",on:{click:()=>{composeOpen=false;render()}}},"Cancel")))):"",
 list.length?list.map(n=>{const op=openN.has(n.id),long=n.body.length>180||n.body.split("\n").length>3;return h("div",{cls:"card notice nc"+(n.important?" imp":"")+(n.pinned?" pin":"")+(op?" open":""),on:{click:e=>{if(e.target.closest("button"))return;op?openN.delete(n.id):openN.add(n.id);render()}}},
 h("div",{cls:"nc-h"},h("div",{cls:"nc-t"},(n.pinned?"📌 ":"")+n.title),n.important?h("span",{cls:"chip bad"},"Important"):"",h("span",{cls:"nc-c"},op?"▲":"▼")),
 h("div",{cls:"nc-meta"},"Posted by "+(n.by||"Admin")+" · "+new Date(n.at).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})),
