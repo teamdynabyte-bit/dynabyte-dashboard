@@ -230,6 +230,38 @@ html[data-theme=dark] .eh-hero{background:linear-gradient(120deg,#1a2347,#13302f
 .g-step{display:flex;gap:14px;align-items:flex-start}.g-n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--g);color:#fff;font-weight:800;display:grid;place-items:center}
 @media(max-width:600px){.sbs{grid-template-columns:1fr}.sb{min-height:56px;font-size:16px}.eh-hero{padding:16px}.eh-hero h1{font-size:23px}.ec{padding:14px}.e-sub{width:100%}.linkb{margin-left:0}}
 .e-old{margin-top:10px;font-size:13px;color:var(--mut);background:var(--bg);border-radius:10px;padding:8px 12px}
+
+/* v4 employee view polish */
+.eh-hero{display:flex;gap:16px;justify-content:space-between;align-items:center;flex-wrap:wrap;background:linear-gradient(120deg,#1d4ed8 0%,#0d9488 100%);border:0;color:#fff;border-radius:24px;padding:28px 32px;margin-bottom:16px;box-shadow:0 16px 40px rgba(29,78,216,.22);position:relative;overflow:hidden}
+.eh-hero::after{content:"";position:absolute;right:-60px;top:-80px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.1)}
+.eh-hero small{color:#c9f2ec;font-weight:600;letter-spacing:.04em;font-size:13px;text-transform:none}.eh-hero h1{margin:4px 0 6px;font-size:30px;color:#fff;letter-spacing:-.02em}.eh-hero p{margin:0;color:#e4f0ff;font-size:15px}
+.eh-r{display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1}.eh-hero .btn{background:#fff;color:#1d4ed8;box-shadow:none}.eh-hero .btn.g{background:rgba(255,255,255,.18);color:#fff;border:0}
+.eh-tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:26px}
+.eh-t{border:1px solid var(--bd);background:var(--card);border-radius:16px;padding:14px 16px;text-align:left;cursor:pointer;font:inherit;color:var(--tx);transition:transform .15s,box-shadow .15s;min-height:0;border-top:3px solid var(--bd)}.eh-t:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(20,20,80,.1)}
+.eh-t b{display:block;font-size:28px;font-weight:800;letter-spacing:-.02em}.eh-t span{font-size:12px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.t-late{border-top-color:#d9777f}.t-late b{color:#a8404f}.t-today{border-top-color:#e5b34d}.t-week{border-top-color:#6aa8ff}.t-rev{border-top-color:#2fb5a8}.t-rev b{color:#0f766e}.t-done{border-top-color:#5fc08a}.t-done b{color:#15803d}
+.es{scroll-margin-top:90px}.es-h{display:flex;align-items:center;gap:10px;font-size:15px!important;text-transform:none!important;letter-spacing:0!important;color:var(--tx)!important;margin-bottom:14px!important}
+.es-h i{width:10px;height:10px;border-radius:50%;background:#6aa8ff}.es-h.bad i{background:#d9777f}.es-h.rv i{background:#2fb5a8}.es-n{background:var(--soft-ns);color:var(--mut);font-size:12px;font-weight:700;border-radius:99px;padding:1px 10px}
+.es-empty{padding:18px;border:1px dashed var(--bd);border-radius:14px;color:var(--mut);text-align:center}
+.ec{border-radius:20px;padding:20px 22px;margin-bottom:14px;border:1px solid var(--bd);border-left:5px solid #6aa8ff}.ec.od{border-left-color:#d9777f}.ec.soon{border-left-color:#e5b34d}.ec.rvw{border-left-color:#2fb5a8;padding:12px 18px;margin-bottom:8px;box-shadow:none}
+.ec-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}.ec-cl{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--mut)}
+.ec-t{font-size:18px;font-weight:700;line-height:1.4}
+.sbs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.sb{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;border-radius:14px;border:1.5px solid var(--bd);background:var(--bg);font:inherit;font-weight:700;font-size:15px;color:var(--tx);cursor:pointer;transition:all .12s}.sb:hover{background:var(--card);transform:translateY(-1px);box-shadow:0 6px 16px rgba(20,20,80,.1)}.sb-i{font-size:16px}
+.sb-Inprogress:hover{border-color:var(--s-ip)}.sb-Inreview:hover{border-color:var(--s-rv)}.sb-Blocked:hover{border-color:var(--s-bl)}
+.sb-Inprogress.on{background:var(--s-ip);border-color:var(--s-ip);color:#fff}.sb-Inreview.on{background:var(--s-rv);border-color:var(--s-rv);color:#fff}.sb-Blocked.on{background:var(--s-bl);border-color:var(--s-bl);color:#fff}
+.e-old{display:flex;flex-direction:column;gap:2px;margin-top:14px;font-size:13px;color:var(--mut);background:var(--bg);border-left:3px solid var(--bd);border-radius:8px;padding:8px 12px}.e-old b{font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+.e-reason{margin-top:12px;padding:14px 16px;border-radius:14px;background:var(--soft-warn);border:1px solid #ecd9a4}
+.e-sub{min-height:48px;padding:0 28px;border-radius:12px}
+@media(max-width:860px){.eh-tiles{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){.eh-tiles{grid-template-columns:repeat(2,1fr)}.sbs{grid-template-columns:1fr}.eh-hero{padding:20px}.eh-hero h1{font-size:24px}.ec{padding:16px}}
+/* employees pages */
+.emps{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.ecard{padding:0!important;overflow:hidden;border-radius:20px!important}.ec-band{height:58px;background:linear-gradient(120deg,#1d4ed8,#0d9488)}.ec-band.soc{background:linear-gradient(120deg,#7c3aed,#db2777)}
+.ec-body{padding:0 20px 18px;margin-top:-30px}.ec-body .avt{border:3px solid var(--card);box-shadow:0 4px 12px rgba(20,20,80,.18)}
+.ec-nm{display:flex;align-items:center;gap:8px;margin-top:8px}.ec-nm b{font-size:17px;flex:1}.ec-role{color:var(--mut);font-size:13px;margin-bottom:12px}
+.ec-st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.ec-st div{background:var(--bg);border-radius:12px;padding:8px 10px}.ec-st b{display:block;font-size:20px}.ec-st span{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;font-weight:600}.ec-st .od b{color:#a8404f}.ec-st .dn b{color:#15803d}
+.pv{background:linear-gradient(180deg,var(--card),var(--card))!important;border-top:5px solid #2563eb!important}
 </style></head><body>
 <div class="app"><aside id="side"></aside><div class="content"><header class="top"><button id="menu" class="btn g">☰</button><span class="crumb">DynaByte / <b id="crumb">Dashboard</b></span><span class="sp"></span><span id="sync" class="small"></span><button id="theme" class="btn g" title="Light / dark mode">🌙</button><button id="imp" class="btn g" style="display:none">Import</button><span id="me" class="small hide-s"></span><span id="av" class="av"></span><button id="out" class="btn g" style="display:none">Sign out</button></header><main id="main"></main></div></div>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
@@ -259,12 +291,12 @@ function delTask(t){if(!confirm("Delete this task?\n"+t.task))return;logAct("del
 function mkNav(){const go=f=>()=>{f();document.body.classList.remove("menu");render()};
 const ni=(ic,l,on,f)=>h("button",{cls:"ni"+(on?" on":""),on:{click:go(f)}},h("i",{},ic),l);
 const side=$("#side");if(empMode()){const mine=tasks.filter(t=>t.owner===empName()&&t.status!=="Done"),od=mine.filter(isOD).length;side.replaceChildren(h("div",{cls:"brand"},h("img",{src:"logo.png",cls:"logo",alt:"DynaByte"}),h("div",{},h("b",{},CFG.company),h("span",{},"Task management"))),
-h("div",{cls:"sh"},"মেনু"),
+h("div",{cls:"sh"},"Menu"),
 h("button",{cls:"ni"+(tab==="person"?" on":""),on:{click:go(()=>{tab="person"})}},h("i",{},"✓"),"My Tasks",h("span",{cls:"cnt"+(od?" od":"")},od?od+" late":mine.length)),
 h("button",{cls:"ni"+(tab==="notices"?" on":""),on:{click:go(()=>{tab="notices"})}},h("i",{},"📢"),"Notice Board",unreadN()?h("span",{cls:"nbadge"},unreadN()):""),
 ni("◎","Content targets",tab==="targets",()=>{tab="targets"}),
-h("div",{cls:"sh"},"সাহায্য"),ni("❓","কীভাবে ব্যবহার করবেন",false,()=>{showGuide()}),
-h("div",{cls:"sidefoot"},DAYS[CFG.offDay]+" সাপ্তাহিক ছুটির দিন"));$("#crumb").textContent=LABEL[tab]||"";const e0=firebase.auth&&firebase.auth().currentUser;if(e0){$("#av").textContent=(meName||e0.email).slice(0,2).toUpperCase()}return}
+h("div",{cls:"sh"},"Help"),ni("❓","How it works",false,()=>{showGuide()}),
+h("div",{cls:"sidefoot"},DAYS[CFG.offDay]+" is the weekly off day"));$("#crumb").textContent=LABEL[tab]||"";const e0=firebase.auth&&firebase.auth().currentUser;if(e0){$("#av").textContent=(meName||e0.email).slice(0,2).toUpperCase()}return}
 side.replaceChildren(...[h("div",{cls:"brand"},h("img",{src:"logo.png",cls:"logo",alt:"DynaByte"}),h("div",{},h("b",{},CFG.company),h("span",{},"Task management"))),
 h("div",{cls:"sh"},"Workspace"),
 (!isAdmin&&!isLead&&meName?(()=>{const mine=tasks.filter(t=>t.owner===meName&&t.status!=="Done"),od=mine.filter(isOD).length;return h("button",{cls:"ni"+(tab==="person"?" on":""),on:{click:go(()=>{tab="person";who=meName})}},h("i",{},"✓"),"My Tasks",h("span",{cls:"cnt"+(od?" od":"")},od?od+" late":mine.length))})():""),
@@ -344,41 +376,49 @@ h("span",{cls:"tc-caret"},ex?"▴":"▾")),det)}
 /* ===== Simple employee view ===== */
 let previewAs="";const EMP_TABS=["person","notices","targets"];
 const empMode=()=>!!previewAs||(!isAdmin&&!isLead&&!!meName);const empName=()=>previewAs||meName;
-const SBN={"In progress":"▶ শুরু করেছি","In review":"✓ শেষ — review-তে পাঠান","Blocked":"⛔ আটকে আছি"};
+const SBN={"In progress":["▶","Started"],"In review":["✓","Finished"],"Blocked":["⛔","Blocked"]};
+const SBH={"In progress":"I have started this","In review":"Done — send for review","Blocked":"I am stuck"};
 const eDraft={};
 function guideKey(){const e=firebase.auth&&firebase.auth().currentUser;return"guide:"+(e?e.email:"")}
 function showGuide(){const ov=h("div",{style:"position:fixed;inset:0;background:rgba(10,11,36,.6);display:flex;align-items:center;justify-content:center;z-index:60;padding:14px"});
 const step=(n,t,d)=>h("div",{cls:"g-step"},h("span",{cls:"g-n"},n),h("div",{},h("b",{},t),h("div",{cls:"small",style:"font-size:14px"},d)));
-ov.append(h("div",{cls:"card",style:"width:min(480px,100%);display:grid;gap:14px;padding:24px"},h("h2",{style:"margin:0;font-size:22px"},"স্বাগতম 👋 — ৩ ধাপে কাজ জমা দিন"),
-step(1,"নিজের কাজ খুঁজুন","My Tasks-এ কাজগুলো ভাগ করা আছে: দেরি হয়েছে, আজ, এই সপ্তাহ। আগে লাল ভাগটা দেখুন।"),
-step(2,"অবস্থা বেছে নিন","তিনটা বাটনের একটা চাপুন: ▶ শুরু করেছি, ✓ শেষ (review-তে যাবে), বা ⛔ আটকে আছি।"),
-step(3,"Note লিখে Submit করুন","চাইলে ছোট note লিখুন। দেরি বা আটকে থাকলে কারণ লিখতে হবে। তারপর সবুজ “জমা দিন” বাটন চাপুন। জমা না দিলে কিছু save হয় না।"),
-h("button",{cls:"btn",style:"min-height:46px;font-size:16px",on:{click:()=>{try{localStorage.setItem(guideKey(),"1")}catch(e){}ov.remove()}}},"বুঝেছি, শুরু করি")));document.body.append(ov)}
+ov.append(h("div",{cls:"card",style:"width:min(480px,100%);display:grid;gap:16px;padding:26px"},h("h2",{style:"margin:0;font-size:22px"},"Welcome 👋 Submit your work in 3 steps"),
+step(1,"Find your task","My Tasks groups your work: Late, Today, This week. Check the red group first."),
+step(2,"Pick the status","Press one button: Started, Finished (goes to review) or Blocked."),
+step(3,"Add a note and Submit","Write a short note if you like. If a task is late or blocked, give the reason. Then press Submit. Nothing is saved until you press it."),
+h("button",{cls:"btn",style:"min-height:46px;font-size:16px",on:{click:()=>{try{localStorage.setItem(guideKey(),"1")}catch(e){}ov.remove()}}},"Got it, let's start")));document.body.append(ov)}
 function eCard(t){const d=eDraft[t.id]||(eDraft[t.id]={}),st=d.status||t.status,od=isOD(t),[rl,rc]=relDue(t);
-const blocked=st==="Blocked",needR=(od&&st!=="Done")||blocked,rv=t.status==="In review"&&!d.status;
-const reasonVal=d.reason!==undefined?d.reason:(blocked&&t.status==="Blocked"?"":""),have=(t.late||"").trim();
-const changed=!!d.status||!!(d.note||"").trim()||!!(d.reason||"").trim();
-const reasonOk=!needR||!!(d.reason||"").trim()||(od&&!blocked&&have);
-const btn=k=>h("button",{cls:"sb sb-"+k.replace(/ /g,"")+(st===k?" on":""),on:{click:()=>{d.status=(t.status===k&&!d.status)?undefined:k;if(d.status===undefined)delete d.status;render()}}},SBN[k]);
-const note=h("textarea",{rows:"2",placeholder:"Note (ঐচ্ছিক) — কী করলেন বা কী বাকি",value:d.note||"",on:{input:e=>{d.note=e.target.value;updSub()}}});
-const reason=needR?h("div",{cls:"e-reason"},h("b",{},blocked?"কেন আটকে আছেন? (লেখা জরুরি)":"কেন দেরি হয়েছে? (লেখা জরুরি)"),have&&!blocked?h("div",{cls:"small"},"আগের কারণ: "+t.late):"",h("textarea",{rows:"2",placeholder:"সংক্ষেপে কারণ লিখুন…",value:d.reason||"",on:{input:e=>{d.reason=e.target.value;updSub()}}})):"";
-const sub=h("button",{cls:"btn e-sub",on:{click:()=>submit()}},"জমা দিন (Submit)");
-function updSub(){const ch=!!d.status||!!(d.note||"").trim()||!!(d.reason||"").trim(),ok=!needR||!!(d.reason||"").trim()||(od&&!blocked&&have);sub.disabled=!(ch&&ok);hint.textContent=!ch?"আগে একটা বাটন চাপুন বা note লিখুন":!ok?"কারণ লিখুন, তারপর জমা দিন":"তৈরি — জমা দিন"}
+const blocked=st==="Blocked",needR=(od&&st!=="Done")||blocked,have=(t.late||"").trim();
+const btn=k=>h("button",{cls:"sb sb-"+k.replace(/ /g,"")+(st===k?" on":""),title:SBH[k],on:{click:()=>{d.status=(t.status===k&&!d.status)?undefined:k;if(d.status===undefined)delete d.status;render()}}},h("span",{cls:"sb-i"},SBN[k][0]),h("span",{},SBN[k][1]));
+const note=h("textarea",{rows:"2",placeholder:"Add a note (optional): what you did or what is left",value:d.note||"",on:{input:e=>{d.note=e.target.value;updSub()}}});
+const reason=needR?h("div",{cls:"e-reason"},h("b",{},blocked?"What is blocking you? (required)":"Why is this late? (required)"),have&&!blocked?h("div",{cls:"small"},"Earlier reason: "+t.late):"",h("textarea",{rows:"2",placeholder:"Write the reason in one or two lines…",value:d.reason||"",on:{input:e=>{d.reason=e.target.value;updSub()}}})):"";
+const sub=h("button",{cls:"btn e-sub",on:{click:()=>submit()}},"Submit update");
 const hint=h("span",{cls:"small"},"");
-function submit(){const p={};if(d.status)p.status=d.status;if((d.note||"").trim())p.note=[t.note,d.note.trim()].filter(Boolean).join(" | ").slice(-500);const r=(d.reason||"").trim();if(r){if(od)p.late=r;if(blocked){p.note=(p.note!==undefined?p.note:(t.note||""));p.note=("⛔ আটকে আছে: "+r+(p.note?" | "+p.note:"")).slice(0,500)}}if(!Object.keys(p).length)return;save("tasks",t.id,p);delete eDraft[t.id];toast("জমা হয়েছে ✓");render()}
+function updSub(){const ch=!!d.status||!!(d.note||"").trim()||!!(d.reason||"").trim(),ok=!needR||!!(d.reason||"").trim()||(od&&!blocked&&have);sub.disabled=!(ch&&ok);hint.textContent=!ch?"Pick a status or write a note first":!ok?"Add the reason, then submit":"Ready to submit"}
+function submit(){const p={};if(d.status)p.status=d.status;if((d.note||"").trim())p.note=[t.note,d.note.trim()].filter(Boolean).join(" | ").slice(-500);const r=(d.reason||"").trim();if(r){if(od)p.late=r;if(blocked){const n=p.note!==undefined?p.note:(t.note||"");p.note=("⛔ Blocked: "+r+(n?" | "+n:"")).slice(0,500)}}if(!Object.keys(p).length)return;save("tasks",t.id,p);delete eDraft[t.id];toast("Update submitted ✓");render()}
 updSub();
-return h("div",{cls:"ec"+(od?" od":"")},h("div",{cls:"ec-t"},t.task),h("div",{cls:"tc-meta",style:"margin:6px 0 12px"},t.client?h("span",{cls:"chip"},t.client):"",h("span",{cls:"chip "+rc},"📅 "+rl),t.status!=="Not started"?h("span",{cls:"chip st-"+t.status.replace(/ /g,"")},t.status==="In review"?"Review-এর অপেক্ষায়":t.status):""),
-h("div",{cls:"sbs"},["In progress","In review","Blocked"].map(btn)),(t.note||"").trim()?h("div",{cls:"e-old"},"📝 আগের note: "+t.note):"",note,reason,h("div",{cls:"e-foot"},sub,hint,(od&&!t.extReq&&t.status!=="Done")?h("button",{cls:"linkb",on:{click:()=>reqExt(t)}},"সময় বাড়ানোর অনুরোধ"):""))}
+return h("div",{cls:"ec"+(od?" od":"")+(rc==="warn"?" soon":"")},
+h("div",{cls:"ec-top"},t.client?h("span",{cls:"ec-cl"},avatar(t.client,22),t.client):h("span"),h("span",{cls:"chip "+rc},"📅 "+rl)),
+h("div",{cls:"ec-t"},t.task),
+(t.status==="In progress"||t.status==="Blocked")?h("div",{style:"margin-top:8px"},h("span",{cls:"chip st-"+t.status.replace(/ /g,"")},"Current: "+t.status)):"",
+h("div",{cls:"sbs"},["In progress","In review","Blocked"].map(btn)),
+(t.note||"").trim()?h("div",{cls:"e-old"},h("b",{},"Earlier note"),h("span",{},t.note)):"",
+note,reason,h("div",{cls:"e-foot"},sub,hint,(od&&!t.extReq&&t.status!=="Done")?h("button",{cls:"linkb",on:{click:()=>reqExt(t)}},"Request more time"):""))}
 let eLater=false,eDone=false;
 function vEmpHome(){const name=empName(),T=today(),all=tasks.filter(t=>t.owner===name),open=all.filter(t=>t.status!=="Done"),act=open.filter(t=>t.status!=="In review"),rv=open.filter(t=>t.status==="In review"),dn=all.filter(t=>t.status==="Done").sort((a,b)=>(b.doneAt||b.updated||"").localeCompare(a.doneAt||a.updated||""));
 const late=act.filter(isOD).sort(sortT),today_=act.filter(t=>t.deadline===T).sort(sortT),wk=act.filter(t=>t.deadline&&dayDiff(t.deadline)>0&&dayDiff(t.deadline)<=CFG.dueDays).sort(sortT),later=act.filter(t=>!t.deadline||dayDiff(t.deadline)>CFG.dueDays).sort(sortT);
-const sec=(title,arr,cls,empty)=>h("section",{cls:"grp2"},h("h3",{cls:cls||""},title,h("span",{cls:"tag",style:"margin-left:8px"},arr.length)),arr.length?arr.map(eCard):h("div",{cls:"small",style:"padding:6px 2px"},empty||"কিছু নেই ✓"));
-return h("div",{cls:"emp-home"},h("div",{cls:"eh-hero"},h("div",{},h("small",{},"আপনার কাজ"),h("h1",{},"হ্যালো, "+name+" 👋"),h("p",{},late.length?late.length+"টা কাজে দেরি হয়েছে — আগে সেগুলো দেখুন।":(today_.length+wk.length)?"সব ঠিক আছে। আজ ও এই সপ্তাহের কাজ নিচে।":"আপাতত কোনো জরুরি কাজ নেই 🎉")),h("div",{style:"display:flex;gap:8px;flex-wrap:wrap"},h("button",{cls:"btn g",on:{click:showGuide}},"❓ কীভাবে ব্যবহার করবেন"),(!previewAs||true)?h("button",{cls:"btn",on:{click:()=>addTask(name)}},"+ Extra কাজ যোগ করুন"):"")),
-late.length?sec("🔴 দেরি হয়েছে",late,"bad"):"",sec("📌 আজ",today_,"",late.length||wk.length?"আজ কোনো deadline নেই":"আজ কোনো কাজ নেই ✓"),sec("🗓 এই সপ্তাহ (পরের "+CFG.dueDays+" দিন)",wk),
-later.length?h("section",{cls:"grp2"},h("button",{cls:"btn g",on:{click:()=>{eLater=!eLater;render()}}},(eLater?"▾ ":"▸ ")+"পরের কাজ / তারিখ নেই ("+later.length+")"),eLater?h("div",{style:"margin-top:12px"},later.map(eCard)):""):"",
-rv.length?h("section",{cls:"grp2"},h("h3",{},"⏳ Review-এর অপেক্ষায়",h("span",{cls:"tag",style:"margin-left:8px"},rv.length)),rv.map(t=>h("div",{cls:"ec rvw"},h("div",{cls:"ec-t"},t.task),h("div",{cls:"small"},(t.client||"")+" · manager approve করলে Done হবে")))):"",
-h("section",{cls:"grp2"},h("button",{cls:"btn g",on:{click:()=>{eDone=!eDone;render()}}},(eDone?"▾ ":"▸ ")+"✅ শেষ হয়েছে ("+dn.length+")"),eDone?h("div",{style:"margin-top:12px"},dn.length?dn.slice(0,30).map(t=>h("div",{cls:"ec rvw"},h("div",{cls:"ec-t",style:"text-decoration:line-through;color:var(--mut)"},t.task),h("div",{cls:"small"},(t.client||"")+" · "+fmtD((t.doneAt||t.updated||"").slice(0,10))))):h("div",{cls:"small"},"এখনো কিছু নেই")):""))}
-function previewBanner(){const names=PEOPLE.map(p=>p[0]).filter(n=>!members.some(m=>m.role==="admin"&&m.name===n));const sel=h("select",{on:{change:e=>{previewAs=e.target.value;tab="person";render()}}},names.map(n=>h("option",{value:n},n)));sel.value=previewAs;return h("div",{cls:"pv-ban"},h("b",{},"👁 Employee view preview"),h("span",{cls:"small"},"এই কর্মী যা দেখবে তা-ই দেখছেন। বাটন চাপলে আসল data বদলাবে।"),sel,h("button",{cls:"btn g",on:{click:()=>{previewAs="";tab="overview";render()}}},"✕ Preview বন্ধ"))}
+const hr=new Date().getHours(),greet=hr<12?"Good morning":hr<17?"Good afternoon":"Good evening",dateS=new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"});
+const jump=id=>()=>{const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})};
+const tile=(n,l,cls,id)=>h("button",{cls:"eh-t "+cls,on:{click:jump(id)}},h("b",{},n),h("span",{},l));
+const sec=(id,title,arr,cls,empty)=>h("section",{cls:"grp2 es",id},h("h3",{cls:"es-h "+(cls||"")},h("i",{}),title,h("span",{cls:"es-n"},arr.length)),arr.length?arr.map(eCard):h("div",{cls:"es-empty"},empty||"Nothing here ✓"));
+const msg=late.length?late.length+(late.length>1?" tasks are":" task is")+" late. Start with those.":(today_.length+wk.length)?"You are on track. Today's and this week's work is below.":"Nothing urgent right now 🎉";
+return h("div",{cls:"emp-home"},h("div",{cls:"eh-hero"},h("div",{cls:"eh-l"},h("small",{},dateS),h("h1",{},greet+", "+name+" 👋"),h("p",{},msg)),h("div",{cls:"eh-r"},h("button",{cls:"btn g",on:{click:showGuide}},"❓ How it works"),h("button",{cls:"btn",on:{click:()=>addTask(name)}},"+ Add extra work"))),
+h("div",{cls:"eh-tiles"},tile(late.length,"Late","t-late","s-late"),tile(today_.length,"Due today","t-today","s-today"),tile(wk.length,"This week","t-week","s-week"),tile(rv.length,"In review","t-rev","s-rev"),tile(dn.length,"Done","t-done","s-done")),
+late.length?sec("s-late","Late",late,"bad"):"",sec("s-today","Due today",today_,"",late.length||wk.length?"No deadlines today":"No tasks today ✓"),sec("s-week","This week (next "+CFG.dueDays+" days)",wk),
+later.length?h("section",{cls:"grp2"},h("button",{cls:"btn g",on:{click:()=>{eLater=!eLater;render()}}},(eLater?"▾ ":"▸ ")+"Later or no deadline ("+later.length+")"),eLater?h("div",{style:"margin-top:14px"},later.map(eCard)):""):"",
+rv.length?h("section",{cls:"grp2 es",id:"s-rev"},h("h3",{cls:"es-h rv"},h("i",{}),"Waiting for review",h("span",{cls:"es-n"},rv.length)),rv.map(t=>h("div",{cls:"ec rvw"},h("div",{cls:"ec-t"},t.task),h("div",{cls:"small"},(t.client||"")+" · a manager will approve it")))):"",
+h("section",{cls:"grp2",id:"s-done"},h("button",{cls:"btn g",on:{click:()=>{eDone=!eDone;render()}}},(eDone?"▾ ":"▸ ")+"✅ Completed ("+dn.length+")"),eDone?h("div",{style:"margin-top:14px"},dn.length?dn.slice(0,30).map(t=>h("div",{cls:"ec rvw"},h("div",{cls:"ec-t",style:"text-decoration:line-through;color:var(--mut)"},t.task),h("div",{cls:"small"},(t.client||"")+" · "+fmtD((t.doneAt||t.updated||"").slice(0,10))))):h("div",{cls:"small"},"Nothing completed yet")):""))}
+function previewBanner(){const names=PEOPLE.map(p=>p[0]).filter(n=>!members.some(m=>m.role==="admin"&&m.name===n));const sel=h("select",{on:{change:e=>{previewAs=e.target.value;tab="person";render()}}},names.map(n=>h("option",{value:n},n)));sel.value=previewAs;return h("div",{cls:"pv-ban"},h("b",{},"👁 Employee view preview"),h("span",{cls:"small"},"You see what this employee sees. Buttons change real data."),sel,h("button",{cls:"btn g",on:{click:()=>{previewAs="";tab="overview";render()}}},"✕ Exit preview"))}
 const pvF={};
 function personView(name,mine){const l=tasks.filter(t=>t.owner===name),T=today(),open=l.filter(t=>t.status!=="Done"),od=open.filter(isOD),rv=open.filter(t=>t.status==="In review"),act=open.filter(t=>t.status!=="In review");
 const p=PEOPLE.find(x=>x[0]===name)||[name,""],wk=act.filter(t=>t.deadline&&dayDiff(t.deadline)>=0&&dayDiff(t.deadline)<=CFG.dueDays).length;
@@ -396,7 +436,7 @@ pf?"":dn.length?h("section",{cls:"grp2"},h("button",{cls:"btn g",on:{click:()=>{
 function vPerson(){if(empMode())return vEmpHome();return personView(meName||who||PEOPLE[0][0],true)}
 let emp="";
 function vEmployees(){return h("div",{},h("p",{cls:"small",style:"margin-top:0"},"Click an employee to see everything assigned to them."),h("div",{cls:"grid emps"},PEOPLE.map(([n,r])=>{const l=tasks.filter(t=>t.owner===n),o=l.filter(t=>t.status!=="Done"),od=o.filter(isOD),nx=o.filter(t=>t.deadline).sort((a,b)=>a.deadline.localeCompare(b.deadline))[0];
-return h("div",{cls:"card ecard",on:{click:()=>{emp=n;tab="emp";render()}}},h("div",{cls:"pv-h"},avatar(n,46),h("div",{style:"flex:1"},h("b",{style:"font-size:16px"},n),h("div",{cls:"small"},r)),h("span",{cls:"badge"},sectionOf(n)==="Social Media"?"Social":"Web")),bar(l),h("div",{cls:"row"},h("span",{},o.length+" open · "+l.filter(t=>t.status==="Done").length+" done"),od.length?h("span",{cls:"tag bad"},od.length+" overdue"):o.length>=CFG.overloadAt?h("span",{cls:"tag bad"},"Overloaded"):""),nx?h("div",{cls:"small",style:"margin-top:8px"},"Next: "+nx.task.slice(0,48)+" · "+fmtD(nx.deadline)):"")})))}
+return h("div",{cls:"card ecard",on:{click:()=>{emp=n;tab="emp";render()}}},h("div",{cls:"ec-band"+(sectionOf(n)==="Social Media"?" soc":"")}),h("div",{cls:"ec-body"},avatar(n,54),h("div",{cls:"ec-nm"},h("b",{},n),h("span",{cls:"badge"},sectionOf(n)==="Social Media"?"Social":"Web"),o.length>=CFG.overloadAt?h("span",{cls:"tag bad"},"Overloaded"):""),h("div",{cls:"ec-role"},r||"Team member"),bar(l),h("div",{cls:"ec-st"},h("div",{},h("b",{},o.length),h("span",{},"Open")),h("div",{cls:"od"},h("b",{},od.length),h("span",{},"Late")),h("div",{cls:"dn"},h("b",{},l.filter(t=>t.status==="Done").length),h("span",{},"Done"))),nx?h("div",{cls:"small"},"Next: "+nx.task.slice(0,46)+" · "+fmtD(nx.deadline)):h("div",{cls:"small"},"No upcoming deadline")))})))}
 function vEmp(){return personView(emp||PEOPLE[0][0],false)}
 function bcard(t){const [rl,rc]=relDue(t);return h("div",{cls:"bc pr-"+(t.priority||"Medium")+(needExpl(t)?" need":"")},h("div",{cls:"tc-title"},t.task),h("div",{cls:"tc-meta"},h("span",{cls:"chip own"},avatar(t.owner,16),t.owner),h("span",{cls:"chip "+rc},"📅 "+rl),h("span",{cls:"chip pr-"+(t.priority||"Medium")},t.priority||"Medium"),t.selfAdded?h("span",{cls:"chip soft"},"Self-added"):""),statusSel(t))}
 let boardDone=false;
