@@ -282,6 +282,23 @@ html[data-theme=dark] .flash{color:#bbf7d0;border-color:#1f6b3f}
 @media(max-width:600px){.eh-hero{padding:16px 18px;margin-bottom:12px;border-radius:18px}.eh-hero h1{font-size:20px;margin:2px 0}.eh-hero p{font-size:13px}.eh-hero small{font-size:11px}.eh-r{width:100%}.eh-r .btn{flex:1;min-height:38px;padding:4px 10px;font-size:13px}
 .eh-tiles{grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:12px}.eh-t{padding:8px 4px;text-align:center;border-radius:12px}.eh-t b{font-size:20px}.eh-t span{font-size:9px;letter-spacing:0}
 .eh-prog{margin:0 0 16px;padding:10px 14px}.es-h{margin-bottom:10px!important}.ec-head{padding:12px 14px}}
+
+/* v7 brand colours for employee view */
+.eh-hero{background:linear-gradient(120deg,#00a6c8 0%,#0015ff 58%,#c026d3 100%)!important;box-shadow:0 14px 40px rgba(0,21,255,.25)!important}
+html[data-theme=dark] .eh-hero{background:linear-gradient(120deg,#0b6e86,#0a14b8 58%,#8a1d9a)!important}
+.eh-hero small{color:#b9fff7}.eh-hero p{color:#eef0ff}.eh-hero .btn{color:#0015ff}
+.eh-pg{display:flex;align-items:center;gap:12px;margin-top:14px;max-width:420px}.eh-pgb{flex:1;height:10px;border-radius:99px;background:rgba(255,255,255,.25);overflow:hidden}.eh-pgb i{display:block;height:100%;border-radius:99px;background:#fff}.eh-pg span{font-weight:700;font-size:13px;white-space:nowrap}
+.eh-t{border-top:3px solid #00c2ff}.eh-t.t-late{border-top-color:#d9777f}.eh-t.t-today{border-top-color:#ff3af2}.eh-t.t-week{border-top-color:#3a2cff}.eh-t.t-rev{border-top-color:#00c2ff}.eh-t.t-rev b{color:var(--tx)}.eh-t.t-done{border-top-color:#16a34a}
+.es-h i{background:#3a2cff}.es-h.bad i{background:#d9777f}
+.ec{border-left-color:#3a2cff}.ec.soon{border-left-color:#ff3af2}
+.sb-Inprogress.on{background:linear-gradient(120deg,#0015ff,#7b2cf5);border-color:transparent}.sb-Inprogress:hover{border-color:#3a2cff}
+.e-sub{background:linear-gradient(120deg,#0015ff,#7b2cf5 65%,#ff3af2)!important;box-shadow:0 6px 18px rgba(58,44,255,.3)!important}.e-sub:disabled{background:#cbd2e0!important;box-shadow:none!important}
+.pl-s.on i{background:linear-gradient(90deg,#00c2ff,#3a2cff)}.pl-s.on:nth-child(3) i{background:#16a34a}
+.ec-head:hover{background:rgba(58,44,255,.04)}
+.qa{display:flex;align-items:center;gap:10px;flex:none}.qab{border:0;border-radius:99px;padding:8px 16px;min-height:38px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap;transition:transform .12s,box-shadow .12s}.qab:hover{transform:translateY(-1px)}
+.qab.go{background:linear-gradient(120deg,#0015ff,#7b2cf5);color:#fff;box-shadow:0 4px 12px rgba(58,44,255,.28)}.qab.fin{background:var(--soft-ok);color:#15803d;box-shadow:inset 0 0 0 1.5px #86d4a5}.qab.fin:hover{background:#16a34a;color:#fff}
+.flash{animation:tin2 .3s}
+@media(max-width:600px){.ec-head{flex-wrap:wrap}.ec-main{flex:1 1 100%}.qa{width:100%;justify-content:space-between}.qab{flex:1}.eh-pg{max-width:none}}
 </style></head><body>
 <div class="app"><aside id="side"></aside><div class="content"><header class="top"><button id="menu" class="btn g">☰</button><span class="crumb">DynaByte / <b id="crumb">Dashboard</b></span><span class="sp"></span><span id="sync" class="small"></span><button id="theme" class="btn g" title="Light / dark mode">🌙</button><button id="imp" class="btn g" style="display:none">Import</button><span id="me" class="small hide-s"></span><span id="av" class="av"></span><button id="out" class="btn g" style="display:none">Sign out</button></header><main id="main"></main></div></div>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
@@ -417,17 +434,18 @@ const reason=needR?h("div",{cls:"e-reason"},h("b",{},blocked?"I'm stuck because�
 const sub=h("button",{cls:"btn e-sub",on:{click:()=>submit()}},"Submit update");
 const hint=h("span",{cls:"small"},"");
 function updSub(){const ch=!!d.status||!!(d.note||"").trim()||!!(d.reason||"").trim(),ok=!needR||!!(d.reason||"").trim()||(od&&!blocked&&have);sub.disabled=!(ch&&ok);hint.textContent=!ch?"Pick a status or write a note first":!ok?"Add the reason, then submit":st==="Done"?"Ready. This will mark the task as done":"Ready to submit"}
-function submit(){const p={};if(d.status)p.status=d.status;if((d.note||"").trim())p.note=[t.note,d.note.trim()].filter(Boolean).join(" | ").slice(-500);const r=(d.reason||"").trim();if(r){if(od)p.late=r;if(blocked){const n=p.note!==undefined?p.note:(t.note||"");p.note=("⛔ Stuck: "+r+(n?" | "+n:"")).slice(0,500)}}if(!Object.keys(p).length)return;save("tasks",t.id,p);delete eDraft[t.id];eFlash={done:st==="Done",title:t.task};setTimeout(()=>{eFlash=null;render()},7000);eOpen.delete(t.id);render();window.scrollTo({top:0,behavior:"smooth"})}
+function submit(){const p={};if(d.status)p.status=d.status;if((d.note||"").trim())p.note=[t.note,d.note.trim()].filter(Boolean).join(" | ").slice(-500);const r=(d.reason||"").trim();if(r){if(od)p.late=r;if(blocked){const n=p.note!==undefined?p.note:(t.note||"");p.note=("⛔ Stuck: "+r+(n?" | "+n:"")).slice(0,500)}}if(!Object.keys(p).length)return;save("tasks",t.id,p);delete eDraft[t.id];eOpen.delete(t.id);doFlash(st==="Done",t.task,st==="Done"?"Marked as done":"Update saved");window.scrollTo({top:0,behavior:"smooth"})}
 updSub();
 const open_=eOpen.has(t.id),dirty=!!(d.status||(d.note||"").trim()||(d.reason||"").trim());
 const label=t.status==="In review"?"Old review item":t.status==="Blocked"?"Stuck":"";
-const head=h("div",{cls:"ec-head",on:{click:()=>{open_?eOpen.delete(t.id):eOpen.add(t.id);render()}}},h("div",{cls:"ec-main"},h("div",{cls:"ec-t"},t.task),h("div",{cls:"tc-meta"},t.client?h("span",{cls:"chip"},t.client):"",h("span",{cls:"chip "+rc},"📅 "+rl),label?h("span",{cls:"chip "+(t.status==="Blocked"?"st-Blocked":"st-Inreview")},label):"",dirty?h("span",{cls:"chip warn"},"Unsaved"):""),pline(t)),h("span",{cls:"tc-caret"},open_?"▴":"▾"));
+const qa=()=>{const q=(lbl,cls,st,msg)=>h("button",{cls:"qab "+cls,title:msg,on:{click:e=>{e.stopPropagation();save("tasks",t.id,{status:st});doFlash(st==="Done",t.task,msg)}}},lbl);return t.status==="Not started"?q("▶ Start","go","In progress","Started"):(t.status==="In progress"||t.status==="Blocked")?q("✓ Done","fin","Done","Marked as done"):""};
+const head=h("div",{cls:"ec-head",on:{click:()=>{open_?eOpen.delete(t.id):eOpen.add(t.id);render()}}},h("div",{cls:"ec-main"},h("div",{cls:"ec-t"},t.task),h("div",{cls:"tc-meta"},t.client?h("span",{cls:"chip"},t.client):"",h("span",{cls:"chip "+rc},"📅 "+rl),label?h("span",{cls:"chip "+(t.status==="Blocked"?"st-Blocked":"st-Inreview")},label):"",dirty?h("span",{cls:"chip warn"},"Unsaved"):""),pline(t)),h("div",{cls:"qa"},qa(),h("span",{cls:"tc-caret"},open_?"▴":"▾")));
 return h("div",{cls:"ec"+(od?" od":"")+(rc==="warn"?" soon":"")+(open_?" open":"")},head,open_?h("div",{cls:"ec-body2"},
 h("div",{cls:"sbs"},["Not started","In progress","Done"].map(btn)),
 h("div",{cls:"stuck"},blocked?h("span",{cls:"stuck-on"},"⛔ Marked as stuck. Pick a status above if you are unstuck."):h("button",{cls:"linkb",style:"margin:0",on:{click:()=>{d.status="Blocked";render()}}},"⛔ I'm stuck")),
 (t.note||"").trim()?h("div",{cls:"e-old"},h("b",{},"Earlier note"),h("span",{},t.note)):"",
 note,reason,h("div",{cls:"e-foot"},sub,hint,(od&&!t.extReq&&t.status!=="Done")?h("button",{cls:"linkb",on:{click:()=>reqExt(t)}},"Request more time"):"")):"")}
-let eDone=false,eFlash=null;
+let eDone=false,eFlash=null,eAuto=false;function doFlash(done,title,msg){eFlash={done,title,msg};clearTimeout(window._ef);window._ef=setTimeout(()=>{eFlash=null;render()},7000);render();window.scrollTo({top:0,behavior:"smooth"})}
 function vEmpHome(){const name=empName(),T=today(),all=tasks.filter(t=>t.owner===name),open=all.filter(t=>t.status!=="Done"),act=open.filter(t=>t.status!=="In review"),rv=open.filter(t=>t.status==="In review"),dn=all.filter(t=>t.status==="Done").sort((a,b)=>(b.doneAt||b.updated||"").localeCompare(a.doneAt||a.updated||""));
 const late=act.filter(isOD).sort(sortT),today_=act.filter(t=>t.deadline===T).sort(sortT),wk=act.filter(t=>t.deadline&&dayDiff(t.deadline)>0&&dayDiff(t.deadline)<=CFG.dueDays).sort(sortT),later=act.filter(t=>!t.deadline||dayDiff(t.deadline)>CFG.dueDays).sort(sortT);
 const hr=new Date().getHours(),greet=hr<12?"Good morning":hr<17?"Good afternoon":"Good evening",dateS=new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"});
@@ -435,10 +453,10 @@ const jump=id=>()=>{const el=document.getElementById(id);if(el)el.scrollIntoView
 const tile=(n,l,cls,id)=>h("button",{cls:"eh-t "+cls,on:{click:jump(id)}},h("b",{},n),h("span",{},l));
 const sec=(id,title,arr,cls,empty)=>h("section",{cls:"grp2 es",id},h("h3",{cls:"es-h "+(cls||"")},h("i",{}),title,h("span",{cls:"es-n"},arr.length)),arr.length?arr.map(eCard):h("div",{cls:"es-empty"},empty||"Nothing here ✓"));
 const msg=late.length?late.length+(late.length>1?" tasks are":" task is")+" late. Start with those.":(today_.length+wk.length)?"You are on track. Today's and this week's work is below.":"Nothing urgent right now 🎉";
-return h("div",{cls:"emp-home"},h("div",{cls:"eh-hero"},h("div",{cls:"eh-l"},h("small",{},dateS),h("h1",{},greet+", "+name+" 👋"),h("p",{},msg)),h("div",{cls:"eh-r"},h("button",{cls:"btn g",on:{click:showGuide}},"❓ How it works"),h("button",{cls:"btn",on:{click:()=>addTask(name)}},"+ Add extra work"))),
-eFlash?h("div",{cls:"flash"},h("span",{cls:"flash-i"},"✓"),h("div",{},h("b",{},eFlash.done?"Marked as done":"Update saved"),h("div",{cls:"small"},eFlash.title))):"",
+if(!eAuto){const f=late[0]||today_[0]||wk[0]||later[0];if(f){eAuto=true;eOpen.add(f.id)}}
+return h("div",{cls:"emp-home"},h("div",{cls:"eh-hero"},h("div",{cls:"eh-l"},h("small",{},dateS),h("h1",{},greet+", "+name+" 👋"),h("p",{},msg),all.length?h("div",{cls:"eh-pg"},h("div",{cls:"eh-pgb"},h("i",{style:"width:"+dn.length/all.length*100+"%"})),h("span",{},dn.length+" of "+all.length+" done")):""),h("div",{cls:"eh-r"},h("button",{cls:"btn g",on:{click:showGuide}},"❓ How it works"),h("button",{cls:"btn",on:{click:()=>addTask(name)}},"+ Add extra work"))),
+eFlash?h("div",{cls:"flash"},h("span",{cls:"flash-i"},"✓"),h("div",{},h("b",{},eFlash.msg||(eFlash.done?"Marked as done":"Update saved")),h("div",{cls:"small"},eFlash.title))):"",
 h("div",{cls:"eh-tiles"},tile(late.length,"Late","t-late","s-late"),tile(today_.length,"Due today","t-today","s-today"),tile(wk.length,"This week","t-week","s-week"),tile(later.length,"Later","t-rev","s-later"),tile(dn.length,"Done","t-done","s-done")),
-(()=>{const n=all.length,dd=dn.length,rr=rv.length;return n?h("div",{cls:"eh-prog"},h("div",{cls:"eh-pt"},h("b",{},dd+" of "+n+" tasks done"),h("span",{cls:"small"},rr?rr+" waiting for approval":"Keep going 💪")),h("div",{cls:"bar"},h("i",{cls:"d",style:"width:"+dd/n*100+"%"}),h("i",{cls:"r",style:"width:"+rr/n*100+"%"}))):""})(),
 late.length?sec("s-late","Late",late,"bad"):"",sec("s-today","Due today",today_,"",late.length||wk.length?"No deadlines today":"No tasks today ✓"),sec("s-week","This week (next "+CFG.dueDays+" days)",wk),
 later.length?sec("s-later","Later or no deadline",later):"",
 rv.length?h("section",{cls:"grp2 es",id:"s-rev"},h("h3",{cls:"es-h rv"},h("i",{}),"Old review items",h("span",{cls:"es-n"},rv.length)),rv.map(t=>h("div",{cls:"ec rvw"},h("div",{cls:"ec-t"},t.task),h("div",{cls:"small"},(t.client||"")+" · old review item, a manager will clear it")))):"",
