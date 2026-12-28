@@ -612,6 +612,7 @@ header.top #imp:hover,header.top #out:hover{color:var(--tx)!important;background
 body.anon aside,body.anon header.top .btn,body.anon #theme,body.anon #av,body.anon #me,body.anon .crumb,body.anon #menu{display:none!important}
 body.anon .app{grid-template-columns:1fr!important;min-height:100vh}
 body.anon main,body.anon #main{display:block;min-height:60vh}
+.tgp{margin:0 0 18px}.tgp-c{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:12px 16px;border-top:1px solid var(--bd2)}.tgp-c:first-child{border-top:0}.tgp-n{font-weight:700;min-width:160px}.tgp-t{display:flex;gap:6px;flex-wrap:wrap}
 </style></head><body>
 <div class="app"><aside id="side"></aside><div class="content"><header class="top"><button id="menu" class="btn g">☰</button><span class="crumb">DynaByte / <b id="crumb">Dashboard</b></span><span class="sp"></span><span id="sync" class="small"></span><button id="theme" class="btn g" title="Light / dark mode">🌙</button><button id="imp" class="btn g" style="display:none">Import</button><span id="me" class="small hide-s"></span><span id="av" class="av"></span><button id="out" class="btn g" style="display:none">Sign out</button></header><main id="main"></main></div></div>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
@@ -1113,6 +1114,13 @@ rows.length?h("div",{cls:"feed"},rows.flatMap(a=>{const dd=day(a),out=[];if(dd!=
 /* ---------- Employees list header ---------- */
 const _vEmployees0=vEmployees;vEmployees=function(){const el=_vEmployees0();const p=el.querySelector("p");if(p)p.remove();return h("div",{},h("div",{cls:"pg-h"},h("div",{},h("h1",{},"Employees"),h("div",{cls:"pg-d"},PEOPLE.length+" people · click someone to see their work"))),el)};
 /* ---------- Reports header label ---------- */
+/* ---------- Monthly content targets on each person's page ---------- */
+function tgPanel(name){const l=targets.filter(t=>t.owner===name);if(!l.length)return null;const now=new Date(),dim=new Date(now.getFullYear(),now.getMonth()+1,0).getDate(),frac=now.getDate()/dim;
+const d=l.reduce((a,t)=>a+(+t.done||0),0),tg=l.reduce((a,t)=>a+(+t.target||0),0),cls=[...new Set(l.map(t=>t.client))];
+return h("section",{cls:"tl-g tgp"},h("div",{cls:"tl-gh",style:"--gc:var(--tx)"},h("b",{},"Monthly content targets · "+now.toLocaleDateString("en-GB",{month:"long",year:"numeric"})),h("span",{cls:"es-n"},d+" / "+tg+" done"),h("button",{cls:"btn g sm",style:"margin-left:auto",on:{click:()=>{tab="targets";render()}}},"Open targets →")),
+h("div",{cls:"tl-card"},cls.map(c=>h("div",{cls:"tgp-c"},h("div",{cls:"tgp-n"},c),h("div",{cls:"tgp-t"},l.filter(t=>t.client===c).map(t=>{const dn=+t.done||0,g=+t.target||0,late=Math.round(g*frac)-dn>0&&dn<g;return h("span",{cls:"chip "+(dn>=g?"ok":late?"bad":"soft")},t.type+" "+dn+"/"+g+(t.note?" ("+t.note+")":""))})))))) }
+const _pv0=personView;personView=function(n,m){const el=_pv0(n,m),p=tgPanel(n),a=el.querySelector(".pf-h");if(p&&a)a.after(p);return el};
+const _eh1=vEmpHome;vEmpHome=function(){const el=_eh1(),p=tgPanel(empName()),a=el.querySelector(".tl-top");if(p&&a)(el.querySelector(".mbar")||a).after(p);return el};
 LABEL.monthly="Reports";LABEL.overview="Home";
 /* ---------- render hook: drawer + bell ---------- */
 const _render0=render;render=function(){_render0();renderDrawer();bellCount()};
