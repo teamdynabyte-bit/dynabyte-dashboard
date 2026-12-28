@@ -384,7 +384,7 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:#8d84ff;box-shado
 .empty2{display:grid;place-items:center;gap:8px;padding:40px 20px;color:var(--mut);font-size:14px;text-align:center}
 .empty2 .ic{width:44px;height:44px;border-radius:50%;background:var(--soft-ok);color:var(--ok)}
 /* KPIs */
-.kpis2{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:18px}
+.kpis2{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
 .kpi2{text-align:left;background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:14px 16px;cursor:pointer;box-shadow:var(--sh1);font:inherit;color:var(--tx);transition:border-color .15s,box-shadow .15s,transform .15s}
 .kpi2:hover{border-color:#cfd0ea;box-shadow:var(--sh2);transform:translateY(-1px)}
 .kpi-h{display:flex;align-items:center;gap:7px;color:var(--mut);font-size:12.5px;font-weight:500}
@@ -490,7 +490,7 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:#8d84ff;box-shado
 .dr-body{flex:1;overflow-y:auto;padding:20px 26px 30px}
 .dr-title{width:100%;border:0;padding:4px 0;font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.3;resize:none;background:none;box-shadow:none!important;overflow:hidden}
 .dr-title:focus{background:var(--bg);border-radius:8px}
-.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:3px;margin:14px 0 6px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:3px;margin:14px 0 6px}
 .seg-b{border:0;background:none;border-radius:7px;padding:7px 4px;font:inherit;font-size:13px;font-weight:600;color:var(--mut);cursor:pointer;min-height:0}
 .seg-b:hover:not(:disabled){color:var(--tx)}
 .seg-b:disabled{opacity:.4;cursor:not-allowed}
@@ -572,7 +572,7 @@ body.dr-open{overflow:hidden}
 main#main{padding:16px 14px 90px}
 .pg-h h1,.pf-h h1{font-size:22px}
 .kpis2{grid-template-columns:repeat(2,1fr);gap:8px}.kpi2{padding:12px}.kpi2 b{font-size:24px}
-.kpis2 .kpi2:last-child{grid-column:span 2}
+
 .tr2,.tr2.emp,.tl-card.no-own .tr2{grid-template-columns:24px minmax(0,1fr) auto!important;grid-template-areas:"c t t" "c d s";gap:4px 10px;padding:11px 12px}
 .tr2.hd{display:none}
 .tr2>.tl-c{grid-area:c;align-self:start;margin-top:2px}.tr2>.tl-t{grid-area:t}.tr2>.tl-due{grid-area:d}.tr2>.pill{grid-area:s;justify-self:end}
@@ -601,6 +601,13 @@ header.top #imp:hover,header.top #out:hover{color:var(--tx)!important;background
 .seg-b{white-space:nowrap}
 @media (max-width:760px){header.top{flex-wrap:nowrap;gap:4px}.tb-search{min-width:0;width:34px;height:34px;padding:0;justify-content:center;border:0;background:none}#sync{display:none}header.top #out{font-size:12.5px;padding:6px 4px}.crumb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.seg-b{font-size:11.5px;padding:8px 0}}
 @media (max-width:760px){header.top #out{white-space:nowrap}.wl .chip{display:none}.wl-n{width:70px}}
+.mbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+.mbar-n{display:inline-flex;align-items:center;gap:2px;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:2px;box-shadow:var(--sh1)}
+.mbar-n b{min-width:130px;text-align:center;font-size:14px;font-weight:650}
+.mbar-n .tb-ic:first-child .ic{transform:rotate(180deg)}
+.mbar-n .tb-ic:disabled{opacity:.3}
+.btn.g.on{background:var(--soft);color:var(--pri);border-color:transparent}
+.mr-nav .seg{display:inline-flex;margin:0;grid-template-columns:none}
 </style></head><body>
 <div class="app"><aside id="side"></aside><div class="content"><header class="top"><button id="menu" class="btn g">☰</button><span class="crumb">DynaByte / <b id="crumb">Dashboard</b></span><span class="sp"></span><span id="sync" class="small"></span><button id="theme" class="btn g" title="Light / dark mode">🌙</button><button id="imp" class="btn g" style="display:none">Import</button><span id="me" class="small hide-s"></span><span id="av" class="av"></span><button id="out" class="btn g" style="display:none">Sign out</button></header><main id="main"></main></div></div>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
@@ -609,7 +616,7 @@ header.top #imp:hover,header.top #out:hover{color:var(--tx)!important;background
 <script src="firebase-config.js"></script>
 <script>
 let PEOPLE=[["Foysal","Shopify developer"],["Rahi","WordPress developer"],["Tufayel","SEO"],["Jisun","Blogs & social posts"],["Moriom","Graphics & book writer"],["Tufazzal","Operations & web head"],["Waliullah","Designer & social head"],["Sabbir","Ads & outreach"],["Numan","Video editor"]];
-let STATUS=["Not started","In progress","Blocked","Done"];function setStatusList(){STATUS=tasks.some(t=>t.status==="In review")?["Not started","In progress","In review","Blocked","Done"]:["Not started","In progress","Blocked","Done"]}const SOCIAL=["Waliullah","Jisun","Moriom","Numan"];const sectionOf=o=>(PEOPLE.find(p=>p[0]===o)||[])[2]||(SOCIAL.includes(o)?"Social Media":"Web Section");let fSection="",meName="",meOwner="";const CFG0={company:"DynaByte Digital",offDay:5,overloadAt:12,dueDays:7,needLate:true},DAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];let CFG={...CFG0};const lock=(el,c)=>{if(c)el.disabled=true;return el};let notices=[],activity=[],isLead=false,leadSec="";const mgr=t=>isAdmin||(isLead&&!!leadSec&&t.section===leadSec);const canAdd=()=>isAdmin||isLead;const mine=t=>mgr(t)||(meOwner&&t.owner===meOwner);const full=t=>mgr(t)||(!!t.selfAdded&&meOwner&&t.owner===meOwner);
+let STATUS=["Not started","In progress","Blocked","Done"];function setStatusList(){STATUS=tasks.some(t=>t.status==="In review")?["Not started","In progress","In review","Done"]:["Not started","In progress","Done"]}const SOCIAL=["Waliullah","Jisun","Moriom","Numan"];const sectionOf=o=>(PEOPLE.find(p=>p[0]===o)||[])[2]||(SOCIAL.includes(o)?"Social Media":"Web Section");let fSection="",meName="",meOwner="";const CFG0={company:"DynaByte Digital",offDay:5,overloadAt:12,dueDays:7,needLate:true},DAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];let CFG={...CFG0};const lock=(el,c)=>{if(c)el.disabled=true;return el};let notices=[],activity=[],isLead=false,leadSec="";const mgr=t=>isAdmin||(isLead&&!!leadSec&&t.section===leadSec);const canAdd=()=>isAdmin||isLead;const mine=t=>mgr(t)||(meOwner&&t.owner===meOwner);const full=t=>mgr(t)||(!!t.selfAdded&&meOwner&&t.owner===meOwner);
 const TABS=[["overview","Overview"],["person","By person"],["board","Board"],["clients","Clients"],["targets","Content targets"],["all","All tasks"],["settings","Settings"]];const LABEL={notices:"Notice Board",activity:"Activity log",employees:"Employees",emp:"Employee",overview:"Dashboard",person:"My Tasks",board:"Task Board",clients:"Clients",targets:"Content targets",all:"All tasks",settings:"Settings"};
 let db=null,members=[],tasks=[],targets=[],isAdmin=false,tab="overview",who="",fClient="",fStatus="",fOwner="";
 try{who=localStorage.getItem("who")||""}catch(e){}
@@ -620,7 +627,7 @@ const isOD=t=>t.deadline&&t.deadline<today()&&t.status!=="Done";
 const clientsList=()=>[...new Set(tasks.map(t=>t.client).filter(Boolean))].sort();
 function logAct(kind,t,extra){try{if(!db)return;const u=firebase.auth().currentUser;db.collection("activity").add({at:new Date().toISOString(),by:u.email.toLowerCase(),name:meOwner||u.email,kind,task:t?(t.task||""):"",id:t?t.id:"",...extra}).catch(()=>{})}catch(e){}}
 const pend={};let inForm=false,rawTasks=[];
-function applyPend(){tasks=rawTasks.map(t=>pend[t.id]?Object.assign({},t,pend[t.id]):t);setStatusList()}
+function applyPend(){tasks=rawTasks.map(t=>{const x=pend[t.id]?Object.assign({},t,pend[t.id]):t;return x.status==="Blocked"?Object.assign({},x,{status:"In progress"}):x});setStatusList()}
 function barUpdate(){let b=document.getElementById("savebar");const n=Object.keys(pend).length;if(!n){if(b)b.remove();return}if(!b){b=document.createElement("div");b.id="savebar";document.body.append(b)}b.replaceChildren(h("span",{},"✎ "+n+" task"+(n>1?"s":"")+" with unsaved changes"),h("button",{cls:"btn",on:{click:submitAll}},"Submit changes"),h("button",{cls:"btn g",on:{click:()=>{Object.keys(pend).forEach(k=>delete pend[k]);applyPend();barUpdate();render()}}},"Discard"))}
 function submitTask(id){const p=pend[id];if(!p)return;delete pend[id];applyPend();inForm=false;save("tasks",id,p)}
 function submitAll(){Object.keys(pend).forEach(submitTask);barUpdate();toast("Changes submitted ✓")}
@@ -713,7 +720,7 @@ h("div",{cls:"tc-meta"},t.client?h("span",{cls:"chip"},t.client):"",h("span",{cl
 (t.status==="Done"&&mgr(t))?h("button",{cls:"btn g reo",title:"Move back to pending",on:{click:e=>{e.stopPropagation();save("tasks",t.id,{status:"Not started"});toast("Task reopened")}}},"↺ Reopen"):"",h("span",{cls:"tc-caret"},ex?"▴":"▾")),det)}
 
 /* ===== Simple employee view ===== */
-let previewAs="";const EMP_TABS=["person","notices","targets"];
+let previewAs="";const EMP_TABS=["person","notices","targets","monthly"];
 const empMode=()=>!!previewAs||(!isAdmin&&!isLead&&!!meName);const empName=()=>previewAs||meName;
 const SBN={"Not started":["○","Not started"],"In progress":["▶","In progress"],"Done":["✓","Done"]};
 const SBH={"Not started":"I have not started yet","In progress":"I am working on it","Done":"Finished"};
@@ -929,7 +936,7 @@ function notifs(){const me=myLabel(),out=[];const scope=t=>isAdmin||(isLead&&t.s
 tasks.forEach(t=>{const own=t.owner===meName||t.owner===meOwner;
 (t.comments||[]).forEach(c=>{if(c.by!==me&&(own||scope(t)))out.push({at:c.at,t,ic:"msg",txt:h("span",{},h("b",{},c.by)," commented on ",h("b",{},t.task))})});
 if(own&&t.created&&t.createdBy&&t.createdBy!==me)out.push({at:t.created,t,ic:"plus",txt:h("span",{},h("b",{},t.createdBy)," assigned you ",h("b",{},t.task))});
-if(scope(t)&&!own&&t.status==="Blocked")out.push({at:t.updated,t,ic:"alert",txt:h("span",{},h("b",{},t.owner)," is stuck on ",h("b",{},t.task))});
+if(false)out.push({at:t.updated,t,ic:"alert",txt:h("span",{},h("b",{},t.owner)," is stuck on ",h("b",{},t.task))});
 if(scope(t)&&t.extReq)out.push({at:t.extReq.at,t,ic:"clock",txt:h("span",{},h("b",{},t.owner)," asked for more time on ",h("b",{},t.task))})});
 return out.filter(n=>n.at).sort((a,b)=>b.at.localeCompare(a.at)).slice(0,40)}
 function bellCount(){const el=document.getElementById("bellc");if(!el)return;let seen="";try{seen=localStorage.getItem(nKey())||""}catch(e){}const n=notifs().filter(x=>x.at>seen).length;el.textContent=n>9?"9+":n||"";el.style.display=n?"":"none"}
@@ -979,7 +986,7 @@ function upd(){const ch=Object.keys(d).some(k=>k!=="reason")||!!(d.reason||"").t
 function doSave(){const p={};for(const k of["task","client","owner","deadline","priority","desc","status"])if(d[k]!==undefined)p[k]=d[k];if(p.owner)p.section=sectionOf(p.owner);if(p.deadline)p.deadlineProposed=false;const r=(d.reason||"").trim();if(r){if(od&&!needB)p.late=r;if(needB)p.comments=[...(t.comments||[]),{by:myLabel(),at:new Date().toISOString(),txt:"⛔ Stuck: "+r}].slice(-60)}if(!Object.keys(p).length)return;const wasDone=p.status==="Done"&&t.status!=="Done";save("tasks",t.id,p);delete dDraft[t.id];if(wasDone){celebrate();toast("Marked as done ✓")}else toast("Saved ✓");renderDrawer()}
 const dr=h("div",{id:"drawer",cls:"drawer"},h("div",{cls:"dr-bg",on:{click:closeDrawer}}),h("div",{cls:"dr-p"},
 h("div",{cls:"dr-top"},h("span",{cls:"dr-crumb"},ic("folder",14),t.client||"No client"),h("span",{cls:"sp"}),canO?h("button",{cls:"tb-ic",title:"Delete task",on:{click:()=>{closeDrawer();delTask(t)}}},ic("trash",16)):"",h("button",{cls:"tb-ic",title:"Close (Esc)",on:{click:closeDrawer}},ic("x",18))),
-h("div",{cls:"dr-body"},title,h("div",{cls:"seg"},["Not started","In progress","Blocked","Done"].map(stBtn)),reason,
+h("div",{cls:"dr-body"},title,h("div",{cls:"seg s3"},["Not started","In progress","Done"].map(stBtn)),reason,
 h("div",{cls:"dr-fields"},row("users","Owner",ownerV),row("cal","Due",dueV),row("flag","Priority",prV),row("folder","Client",clV)),
 h("div",{cls:"dr-sec"},h("div",{cls:"dr-sh"},ic("list",15),h("b",{},"Description")),desc),checklist,links,comments,
 (!canF&&mine(t)&&t.status!=="Done"&&!t.extReq)?h("button",{cls:"linkb",style:"margin:6px 0 0",on:{click:()=>reqExt(t)}},"Request more time"):"",t.extReq?h("div",{cls:"small"},"Extension requested to "+fmtD(t.extReq.date)+": "+t.extReq.reason):""),
@@ -1003,7 +1010,7 @@ mkNav=function(){const go=f=>()=>{f();document.body.classList.remove("menu");ren
 const it=(icn,l,on,f,badge,bcls)=>h("button",{cls:"ni"+(on?" on":""),on:{click:go(f)}},ic(icn,17),h("span",{cls:"ni-l"},l),badge?h("span",{cls:"cnt"+(bcls?" "+bcls:"")},badge):"");
 const side=$("#side"),brand=h("div",{cls:"brand"},h("img",{src:"logo.png",cls:"logo",alt:"DynaByte"}),h("div",{},h("b",{},CFG.company),h("span",{},"Workspace")));
 const un=unreadN(),myOpen=tasks.filter(t=>t.owner===(empMode()?empName():meName)&&t.status!=="Done"),myLate=myOpen.filter(isOD).length;
-if(empMode()){side.replaceChildren(brand,h("div",{cls:"sh"},"Menu"),it("tasks","My Tasks",tab==="person",()=>{tab="person"},myLate?myLate+" late":myOpen.length,myLate?"od":""),it("mega","Notice Board",tab==="notices",()=>{tab="notices"},un||"","nb"),it("target","Content targets",tab==="targets",()=>{tab="targets"}),h("div",{cls:"sh"},"Help"),h("button",{cls:"ni",on:{click:showGuide}},ic("help",17),h("span",{cls:"ni-l"},"How it works")),h("div",{cls:"sidefoot"},DAYS[CFG.offDay]+" is the weekly off day"))}
+if(empMode()){side.replaceChildren(brand,h("div",{cls:"sh"},"Menu"),it("tasks","My Tasks",tab==="person",()=>{tab="person"},myLate?myLate+" late":myOpen.length,myLate?"od":""),it("mega","Notice Board",tab==="notices",()=>{tab="notices"},un||"","nb"),it("target","Content targets",tab==="targets",()=>{tab="targets"}),it("chart","My report",tab==="monthly",()=>{tab="monthly"}),h("div",{cls:"sh"},"Help"),h("button",{cls:"ni",on:{click:showGuide}},ic("help",17),h("span",{cls:"ni-l"},"How it works")),h("div",{cls:"sidefoot"},DAYS[CFG.offDay]+" is the weekly off day"))}
 else{const secs=isAdmin?["Web Section","Social Media"]:isLead&&leadSec?[leadSec]:[],teamLate=secs.length?tasks.filter(t=>t.status!=="Done"&&isOD(t)&&secs.includes(t.section||sectionOf(t.owner))).length:0;
 const cls=clientsList();
 side.replaceChildren(...[brand,h("div",{cls:"sh"},"Workspace"),it("home","Home",tab==="overview",()=>{tab="overview"},teamLate?teamLate+" late":"","od"),it("tasks","My Tasks",tab==="person",()=>{tab="person";if(meName)who=meName},myOpen.length||""),it("board","Task Board",tab==="board",()=>{tab="board";fSection=fOwner=fClient=fStatus=""}),it("list","All tasks",tab==="all"&&!fSection&&!fClient,()=>{tab="all";fSection=fClient=fOwner=fStatus="";aQuick=""}),it("users","Employees",tab==="employees"||tab==="emp",()=>{tab="employees"}),it("target","Content targets",tab==="targets",()=>{tab="targets"}),it("chart","Reports",tab==="monthly",()=>{tab="monthly"}),it("mega","Notice Board",tab==="notices",()=>{tab="notices"},un||"","nb"),
@@ -1024,7 +1031,7 @@ const goAll=q=>()=>{tab="all";fSection=fClient=fOwner=fStatus="";aQuick=q;render
 const er=all.filter(t=>t.extReq),rvw=all.filter(t=>t.status==="In review"),pr=isAdmin?open.filter(t=>t.deadlineProposed):[];
 const qRow=(icn,cls,txt,sub,acts,t)=>h("div",{cls:"q-r",on:{click:e=>{if(e.target.closest("button"))return;t&&openTask(t.id)}}},h("span",{cls:"q-ic "+cls},ic(icn,15)),h("div",{cls:"q-t"},h("div",{},txt),h("div",{cls:"small"},sub)),h("div",{cls:"q-a"},acts));
 const queue=[...er.map(t=>qRow("clock","amber",h("span",{},h("b",{},t.owner)," wants more time · ",t.task),"Now "+(t.deadline?fmtD(t.deadline):"no date")+" → "+fmtD(t.extReq.date)+" · "+t.extReq.reason,[h("button",{cls:"btn sm",on:{click:()=>save("tasks",t.id,{deadline:t.extReq.date,extReq:firebase.firestore.FieldValue.delete()})}},"Approve"),h("button",{cls:"btn g sm",on:{click:()=>save("tasks",t.id,{extReq:firebase.firestore.FieldValue.delete()})}},"Reject")],t)),
-...stk.map(t=>qRow("alert","rose",h("span",{},h("b",{},t.owner)," is stuck · ",t.task),(t.client||"")+" · "+ago(t.updated),[h("button",{cls:"btn g sm",on:{click:()=>openTask(t.id)}},"Open")],t)),
+...[].map(t=>qRow("alert","rose",h("span",{},h("b",{},t.owner)," is stuck · ",t.task),(t.client||"")+" · "+ago(t.updated),[h("button",{cls:"btn g sm",on:{click:()=>openTask(t.id)}},"Open")],t)),
 ...rvw.map(t=>qRow("check","teal",h("span",{},h("b",{},t.owner)," · ",t.task),"Old review item",[h("button",{cls:"btn sm",on:{click:()=>save("tasks",t.id,{status:"Done"})}},"Approve")],t)),
 pr.length?qRow("cal","blue",h("b",{},pr.length+" proposed deadlines to confirm"),"Shown as “proposed” on tasks",[h("button",{cls:"btn sm",on:{click:()=>{if(confirm("Confirm all "+pr.length+" proposed deadlines?"))pr.forEach(t=>save("tasks",t.id,{deadlineProposed:false}))}}},"Confirm all")],null):""].filter(Boolean);
 // workload
@@ -1038,27 +1045,27 @@ const clients=h("div",{cls:"panel"},h("div",{cls:"p-h"},h("b",{},"Clients")),h("
 const pin=[...notices].filter(n=>n.pinned||n.important).sort((a,b)=>b.at.localeCompare(a.at))[0];
 return h("div",{cls:"home"},h("div",{cls:"pg-h"},h("div",{},h("div",{cls:"pg-d"},new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})),h("h1",{},greet+", "+nm)),h("div",{cls:"pg-a"},canAdd()?h("button",{cls:"btn",on:{click:()=>addTask("")}},ic("plus",15),"New task"):"")),
 pin?h("button",{cls:"pin-bar",on:{click:()=>{tab="notices";render()}}},ic("mega",15),h("b",{},pin.title),h("span",{cls:"small"},"Notice · "+ago(pin.at)),ic("chev",14)):"",
-h("div",{cls:"kpis2"},kpi(open.length,"Open","list","",goAll("")),kpi(od.length,"Overdue","clock",od.length?"bad":"",goAll("overdue")),kpi(wk.length,"Due in 7 days","cal","",goAll("week")),kpi(stk.length,"Stuck","alert",stk.length?"bad":"",goAll("stuck")),kpi(dnW.length,"Done this week","check","good",goAll("done"))),
+h("div",{cls:"kpis2"},kpi(open.length,"Open","list","",goAll("")),kpi(od.length,"Overdue","clock",od.length?"bad":"",goAll("overdue")),kpi(wk.length,"Due in 7 days","cal","",goAll("week")),kpi(dnW.length,"Done this week","check","good",goAll("done"))),
 h("div",{cls:"home-g"},h("div",{cls:"panel"},h("div",{cls:"p-h"},h("b",{},"Needs your decision"),queue.length?h("span",{cls:"cnt-b"},queue.length):""),queue.length?queue:h("div",{cls:"empty2"},ic("check",22),h("div",{},"Nothing waiting for you"))),work),
 h("div",{cls:"home-g"},acc,clients))};
 
 /* ---------- All tasks ---------- */
 let aQuick="",aGroup="client",aText="";
-vAll=function(){const q=aText.trim().toLowerCase();let l=filtered().filter(t=>!q||((t.task||"")+" "+(t.client||"")+" "+t.owner).toLowerCase().includes(q));
-const Q={"":["All open",t=>t.status!=="Done"],overdue:["Overdue",isOD],week:["Due in 7 days",t=>t.status!=="Done"&&t.deadline&&dayDiff(t.deadline)>=0&&dayDiff(t.deadline)<=7],stuck:["Stuck",t=>t.status==="Blocked"],done:["Done",t=>t.status==="Done"]};
+vAll=function(){const q=aText.trim().toLowerCase();let l=filtered().filter(inMonth).filter(t=>!q||((t.task||"")+" "+(t.client||"")+" "+t.owner).toLowerCase().includes(q));
+const Q={"":["All open",t=>t.status!=="Done"],overdue:["Overdue",isOD],week:["Due in 7 days",t=>t.status!=="Done"&&t.deadline&&dayDiff(t.deadline)>=0&&dayDiff(t.deadline)<=7],done:["Done",t=>t.status==="Done"]};
 const counts=Object.fromEntries(Object.entries(Q).map(([k,v])=>[k,l.filter(v[1]).length]));l=l.filter(Q[aQuick]?Q[aQuick][1]:Q[""][1]);
 const key=t=>aGroup==="owner"?t.owner:aGroup==="status"?stLabel(t.status):(t.client||"No client");const groups=[...new Set(l.map(key))].sort();
 const s=h("input",{cls:"srch",placeholder:"Filter tasks…",value:aText,on:{input:e=>{aText=e.target.value;clearTimeout(window._at);window._at=setTimeout(()=>{const p=e.target.selectionStart;render();const n=document.querySelector("input.srch");if(n){n.focus();n.setSelectionRange(p,p)}},250)}}});
 const gs=h("select",{on:{change:e=>{aGroup=e.target.value;render()}}},[["client","Group: Client"],["owner","Group: Person"],["status","Group: Status"]].map(([v,l])=>h("option",{value:v},l)));gs.value=aGroup;
 const title=fClient||fSection||"All tasks";
 return h("div",{},h("div",{cls:"pg-h"},h("div",{},h("h1",{},title),h("div",{cls:"pg-d"},l.length+" tasks")),h("div",{cls:"pg-a"},canAdd()?h("button",{cls:"btn",on:{click:()=>addTask(fOwner)}},ic("plus",15),"New task"):"")),
-h("div",{cls:"tl-tabs"},Object.entries(Q).map(([k,v])=>h("button",{cls:"tl-tab"+(aQuick===k?" on":"")+(k==="overdue"&&counts[k]?" red":""),on:{click:()=>{aQuick=k;render()}}},v[0],h("span",{},counts[k])))),
+monthBar(),h("div",{cls:"tl-tabs"},Object.entries(Q).map(([k,v])=>h("button",{cls:"tl-tab"+(aQuick===k?" on":"")+(k==="overdue"&&counts[k]?" red":""),on:{click:()=>{aQuick=k;render()}}},v[0],h("span",{},counts[k])))),
 h("div",{cls:"tools2"},s,filters(),gs,(fOwner||fClient||fStatus||fSection||aText)?h("button",{cls:"btn g",on:{click:()=>{fOwner=fClient=fStatus=fSection="";aText="";render()}}},"Clear"):""),
 l.length?groups.map(g=>{const r=l.filter(t=>key(t)===g).sort(sortT);return h("section",{cls:"tl-g"},h("div",{cls:"tl-gh",style:"--gc:var(--tx)"},h("b",{},g),h("span",{cls:"es-n"},r.length)),listCard(r.map(t=>taskRow(t,{noClient:aGroup==="client",noOwner:aGroup==="owner"})),{noOwner:aGroup==="owner"}))}):h("div",{cls:"empty2"},ic("check",22),h("div",{},"No tasks match")))};
 
 /* ---------- Board with drag & drop ---------- */
 vBoard=function(){const l=filtered(),cols=boardDone?STATUS:STATUS.filter(s=>s!=="Done");
-const drop=s=>e=>{e.preventDefault();e.currentTarget.classList.remove("dov");const id=e.dataTransfer.getData("text/plain"),t=tasks.find(x=>x.id===id);if(!t||t.status===s)return;if(!mine(t))return toast("You can only move your own tasks");if(t.status==="Done"&&!mgr(t))return toast("Only a manager can reopen a Done task");if(s==="Blocked"||(isOD(t)&&s!=="Done"&&!(t.late||"").trim()&&CFG.needLate)){openTask(t.id);dDraft[t.id]={status:s};renderDrawer();return toast("Add the reason, then Save")}save("tasks",t.id,{status:s});if(s==="Done"){celebrate();toast("Marked as done ✓")}};
+const drop=s=>e=>{e.preventDefault();e.currentTarget.classList.remove("dov");const id=e.dataTransfer.getData("text/plain"),t=tasks.find(x=>x.id===id);if(!t||t.status===s)return;if(!mine(t))return toast("You can only move your own tasks");if(t.status==="Done"&&!mgr(t))return toast("Only a manager can reopen a Done task");if((isOD(t)&&s!=="Done"&&!(t.late||"").trim()&&CFG.needLate)){openTask(t.id);dDraft[t.id]={status:s};renderDrawer();return toast("Add the reason, then Save")}save("tasks",t.id,{status:s});if(s==="Done"){celebrate();toast("Marked as done ✓")}};
 const card=t=>{const [rl,rc]=relDue(t),cl=t.checklist||[],cm=(t.comments||[]).length;return h("div",{cls:"bc2",draggable:mine(t)?"true":null,on:{dragstart:e=>{e.dataTransfer.setData("text/plain",t.id);e.currentTarget.classList.add("drag")},dragend:e=>e.currentTarget.classList.remove("drag"),click:()=>openTask(t.id)}},
 h("div",{cls:"bc2-c"},t.client||""),h("div",{cls:"bc2-t"},t.task),h("div",{cls:"bc2-f"},avatar(t.owner,22),h("span",{cls:"tl-due "+rc},rl),cl.length?h("span",{cls:"meta-i"},ic("tasks",12),cl.filter(x=>x.d).length+"/"+cl.length):"",cm?h("span",{cls:"meta-i"},ic("msg",12),cm):"",h("span",{cls:"sp"}),prFlag(t)))};
 return h("div",{},h("div",{cls:"pg-h"},h("div",{},h("h1",{},"Task Board"),h("div",{cls:"pg-d"},"Drag a card to change its status")),h("div",{cls:"pg-a"},h("button",{cls:"btn g",on:{click:()=>{boardDone=!boardDone;render()}}},(boardDone?"Hide":"Show")+" Done"),canAdd()?h("button",{cls:"btn",on:{click:()=>addTask(fOwner)}},ic("plus",15),"New task"):"")),
@@ -1066,11 +1073,11 @@ h("div",{cls:"tools2"},filters(),(fOwner||fClient||fStatus)?h("button",{cls:"btn
 h("div",{cls:"kb"},cols.map(s=>{const c=l.filter(t=>t.status===s).sort(sortT);return h("div",{cls:"kc kc-"+s.replace(/ /g,""),on:{dragover:e=>{e.preventDefault();e.currentTarget.classList.add("dov")},dragleave:e=>e.currentTarget.classList.remove("dov"),drop:drop(s)}},h("div",{cls:"kc-h"},h("span",{cls:"qs-dot p-"+s.replace(/ /g,"")}),h("b",{},stLabel(s)),h("span",{cls:"es-n"},c.length)),h("div",{cls:"kc-b"},c.length?c.map(card):h("div",{cls:"kc-e"},"Drop tasks here")))})))};
 
 /* ---------- Person / profile ---------- */
-personView=function(name,mineV){const l=tasks.filter(t=>t.owner===name),open=l.filter(t=>t.status!=="Done"),od=open.filter(isOD),wk=open.filter(t=>t.deadline&&dayDiff(t.deadline)>=0&&dayDiff(t.deadline)<=CFG.dueDays),stk=open.filter(t=>t.status==="Blocked"),dn=l.filter(t=>t.status==="Done");
-const p=PEOPLE.find(x=>x[0]===name)||[name,""],pf=pvF[name]||"",F={"":["Open",open],overdue:["Overdue",od],week:["Due soon",wk],stuck:["Stuck",stk],done:["Done",dn]};const list=(F[pf]||F[""])[1].slice().sort(sortT);
+personView=function(name,mineV){const l=tasks.filter(t=>t.owner===name&&inMonth(t)),open=l.filter(t=>t.status!=="Done"),od=open.filter(isOD),wk=open.filter(t=>t.deadline&&dayDiff(t.deadline)>=0&&dayDiff(t.deadline)<=CFG.dueDays),stk=open.filter(t=>t.status==="Blocked"),dn=l.filter(t=>t.status==="Done");
+const p=PEOPLE.find(x=>x[0]===name)||[name,""],pf=pvF[name]||"",F={"":["Open",open],overdue:["Overdue",od],week:["Due soon",wk],done:["Done",dn]};const list=(F[pf]||F[""])[1].slice().sort(sortT);
 return h("div",{},mineV?"":h("button",{cls:"btn g sm",style:"margin-bottom:14px",on:{click:()=>{tab="employees";render()}}},"← Employees"),
 h("div",{cls:"pf-h"},avatar(name,52),h("div",{style:"flex:1;min-width:0"},h("h1",{},name),h("div",{cls:"pg-d"},(p[1]||"Team member")+" · "+sectionOf(name))),(isAdmin||(isLead&&sectionOf(name)===leadSec)||(mineV&&meOwner))?h("button",{cls:"btn",on:{click:()=>addTask(name)}},ic("plus",15),(isAdmin||(isLead&&sectionOf(name)===leadSec))?"New task":"Add extra work"):""),
-h("div",{cls:"tl-tabs"},Object.entries(F).map(([k,v])=>h("button",{cls:"tl-tab"+(pf===k?" on":"")+(k==="overdue"&&v[1].length?" red":""),on:{click:()=>{pvF[name]=k;render()}}},v[0],h("span",{},v[1].length)))),
+monthBar(),h("div",{cls:"tl-tabs"},Object.entries(F).map(([k,v])=>h("button",{cls:"tl-tab"+(pf===k?" on":"")+(k==="overdue"&&v[1].length?" red":""),on:{click:()=>{pvF[name]=k;render()}}},v[0],h("span",{},v[1].length)))),
 list.length?listCard(list.map(t=>taskRow(t,{noOwner:true})),{noOwner:true}):h("div",{cls:"empty2"},ic("check",22),h("div",{},pf?"Nothing here":"No open tasks 🎉")))};
 
 /* ---------- Employee view: rows open the drawer ---------- */
@@ -1106,6 +1113,25 @@ LABEL.monthly="Reports";LABEL.overview="Home";
 /* ---------- render hook: drawer + bell ---------- */
 const _render0=render;render=function(){_render0();renderDrawer();bellCount()};
 
+
+/* ===================== v10: month-wise work, no Stuck ===================== */
+const curMonth=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")};
+let wMonth=curMonth();
+const mLabel=m=>{const[y,mm]=m.split("-").map(Number);return new Date(y,mm-1,1).toLocaleDateString("en-GB",{month:"long",year:"numeric"})};
+const mShift=(m,n)=>{const[y,mm]=m.split("-").map(Number),d=new Date(y,mm-1+n,1);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")};
+function inMonth(t){if(!wMonth)return true;const d=(t.deadline||"").slice(0,7),dn=(t.doneAt||t.updated||"").slice(0,7);
+if(t.status==="Done")return dn===wMonth||(!t.doneAt&&d===wMonth);
+if(d===wMonth)return true;
+if(wMonth===curMonth()&&(!d||d<wMonth))return true; /* carried over + no deadline show in the current month */
+return false}
+function monthBar(){const cur=curMonth(),all=!wMonth,m=wMonth||cur;
+return h("div",{cls:"mbar"},h("div",{cls:"mbar-n"},h("button",{cls:"tb-ic",title:"Previous month",disabled:all||null,on:{click:()=>{wMonth=mShift(m,-1);render()}}},ic("chev",16)),h("b",{},all?"All months":mLabel(m)),h("button",{cls:"tb-ic",title:"Next month",disabled:all||null,on:{click:()=>{wMonth=mShift(m,1);render()}}},ic("chev",16))),
+!all&&m!==cur?h("button",{cls:"btn g sm",on:{click:()=>{wMonth=cur;render()}}},"This month"):"",
+h("button",{cls:"btn g sm"+(all?" on":""),on:{click:()=>{wMonth=all?cur:"";render()}}},all?"Show by month":"All months"),
+!all&&m===cur?h("span",{cls:"small"},"Includes unfinished work from earlier months"):"")}
+const _vEmpHome0=vEmpHome;vEmpHome=function(){const keep=tasks;tasks=keep.filter(inMonth);let el;try{el=_vEmpHome0()}finally{tasks=keep}const top=el.querySelector(".tl-top");if(top)top.after(monthBar());return el};
+const _vMonthly0=vMonthly;vMonthly=function(){if(!empMode())return _vMonthly0();const keep=tasks,n=empName();tasks=keep.filter(t=>t.owner===n);let el;try{el=_vMonthly0()}finally{tasks=keep}const h2=el.querySelector(".mr-top h2");if(h2)h2.textContent=(repMode==="week"?"My weekly":"My monthly")+" report";const st=el.querySelectorAll(".mr-s");if(st[2])st[2].remove();if(st[3])st[3].querySelector("span").textContent="Open now";const tm=el.querySelector(".mr-team");if(tm)tm.remove();return el};
+LABEL.monthly="Reports";
 (()=>{if(!window.FIREBASE_CONFIG||FIREBASE_CONFIG.apiKey.startsWith("PASTE")){$("#main").textContent="Setup needed: paste your Firebase config into firebase-config.js";return}
 firebase.initializeApp(FIREBASE_CONFIG);const a=firebase.auth();$("#out").onclick=()=>a.signOut();
 const inp=h("input",{type:"file",accept:".json",style:"display:none",on:{change:e=>e.target.files[0]&&doImport(e.target.files[0])}});document.body.append(inp);$("#imp").onclick=()=>inp.click();
