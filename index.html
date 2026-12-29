@@ -624,6 +624,12 @@ body.anon main,body.anon #main{display:block;min-height:60vh}
 .cg .cl-n{display:none}
 .cg .tl-sub:empty{display:none}
 .cg .cg-h h3{color:var(--tx)!important}.cg .cg-h .cg-i{color:#fff!important}
+.cg-list .cg{border-color:var(--cc)}
+.cg-list .cg .cg-h{justify-content:flex-start;background:var(--cc);color:var(--cf);border:0;letter-spacing:0;padding:13px 16px;font-size:13px}
+.cg-list .cg .cg-h h3{color:var(--cf)!important;margin:0;flex:none}
+.cg-list .cg .cg-h .cg-i{background:var(--cf);color:var(--cc)!important}
+.cg-list .cg .cg-h .cg-n{color:var(--cf);opacity:.85;font-weight:600}
+.cg-list .cg .cg-h .chip{margin-left:auto;background:#fff;color:#b4123a;font-weight:700}
 </style></head><body>
 <div class="app"><aside id="side"></aside><div class="content"><header class="top"><button id="menu" class="btn g">☰</button><span class="crumb">DynaByte / <b id="crumb">Dashboard</b></span><span class="sp"></span><span id="sync" class="small"></span><button id="theme" class="btn g" title="Light / dark mode">🌙</button><button id="imp" class="btn g" style="display:none">Import</button><span id="me" class="small hide-s"></span><span id="av" class="av"></span><button id="out" class="btn g" style="display:none">Sign out</button></header><main id="main"></main></div></div>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
@@ -1157,9 +1163,10 @@ const _vMonthly0=vMonthly;vMonthly=function(){if(!empMode())return _vMonthly0();
 LABEL.monthly="Reports";
 
 /* ===================== v12: every list grouped by client ===================== */
-/* client brand colours (from each client's own site/logo); grey = not confirmed yet */
-const CL_BRAND=[[/dental shaman/i,"#BCA268"],[/dub ?source/i,"#DD0000"],[/dynabyte/i,"#5F39FF"]];
-const clColor=n=>(CL_BRAND.find(b=>b[0].test(n))||[0,"#8b90a0"])[1];
+/* client colours chosen by the owner (strong fills); grey = not given yet. [name, fill, text on fill] */
+const CL_BRAND=[[/dynabyte/i,"#1D4ED8","#fff"],[/dental shaman/i,"#6D28D9","#fff"],[/eat ?keto/i,"#15803D","#fff"],[/dub ?source/i,"#FACC15","#17130A"],[/pizza/i,"#DC2626","#fff"]];
+const clColor=n=>(CL_BRAND.find(b=>b[0].test(n))||[0,"#64748B"])[1];
+const clText=n=>(CL_BRAND.find(b=>b[0].test(n))||[0,0,"#fff"])[2];
 function groupByClient(root){const emp=!!root.querySelector(".emp-home");
 const secs=[...root.querySelectorAll(".tl-g")].filter(x=>x.querySelector(".tr2:not(.hd)")||(emp&&eFilter==="done"&&x.querySelector(".tl-row[data-client]")));
 const cards=secs.length?secs:[...root.querySelectorAll(".tl-card")].filter(x=>x.querySelector(".tr2:not(.hd)"));
@@ -1167,7 +1174,7 @@ if(!cards.length)return;
 const rows=cards.flatMap(x=>[...x.querySelectorAll(".tr2:not(.hd),.tl-row[data-client]")]);const by={};rows.forEach(r=>(by[r.dataset.client]=by[r.dataset.client]||[]).push(r));
 const names=Object.keys(by).sort((a,b)=>by[b].length-by[a].length||a.localeCompare(b));
 const blocks=h("div",{cls:"cg-list"},names.map(n=>{const l=by[n],late=l.filter(r=>r.querySelector(".tl-due.bad")).length;
-return h("section",{cls:"cg",style:"--cc:"+clColor(n)},h("div",{cls:"cg-h"},h("span",{cls:"cg-i"},n.slice(0,1).toUpperCase()),h("h3",{},n),h("span",{cls:"cg-n"},l.length+(l.length===1?" task":" tasks")),late?h("span",{cls:"chip bad"},late+" late"):""),h("div",{cls:"cg-b"},l))}));
+return h("section",{cls:"cg",style:"--cc:"+clColor(n)+";--cf:"+clText(n)},h("div",{cls:"cg-h"},h("span",{cls:"cg-i"},n.slice(0,1).toUpperCase()),h("h3",{},n),h("span",{cls:"cg-n"},l.length+(l.length===1?" task":" tasks")),late?h("span",{cls:"chip bad"},late+" late"):""),h("div",{cls:"cg-b"},l))}));
 cards[0].before(blocks);cards.forEach(x=>x.remove())}
 const _render12=render;render=function(){_render12();const m=$("#main");if(!m||m.querySelector(".cg-list"))return;if(tab==="person"||tab==="emp"||(tab==="all"&&aGroup==="client"))groupByClient(m)};
 (()=>{if(!window.FIREBASE_CONFIG||FIREBASE_CONFIG.apiKey.startsWith("PASTE")){$("#main").textContent="Setup needed: paste your Firebase config into firebase-config.js";return}
