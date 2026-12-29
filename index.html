@@ -1157,8 +1157,9 @@ const _vMonthly0=vMonthly;vMonthly=function(){if(!empMode())return _vMonthly0();
 LABEL.monthly="Reports";
 
 /* ===================== v12: every list grouped by client ===================== */
-const CL_COL=["#4f46e5","#0d9488","#c2410c","#be185d","#0369a1","#4d7c0f","#7e22ce","#b45309"];
-const clColor=n=>CL_COL[[...String(n)].reduce((a,c)=>a+c.charCodeAt(0),0)%CL_COL.length];
+/* client brand colours (from each client's own site/logo); grey = not confirmed yet */
+const CL_BRAND=[[/dental shaman/i,"#BCA268"],[/dub ?source/i,"#DD0000"],[/dynabyte/i,"#5F39FF"]];
+const clColor=n=>(CL_BRAND.find(b=>b[0].test(n))||[0,"#8b90a0"])[1];
 function groupByClient(root){const emp=!!root.querySelector(".emp-home");
 const secs=[...root.querySelectorAll(".tl-g")].filter(x=>x.querySelector(".tr2:not(.hd)")||(emp&&eFilter==="done"&&x.querySelector(".tl-row[data-client]")));
 const cards=secs.length?secs:[...root.querySelectorAll(".tl-card")].filter(x=>x.querySelector(".tr2:not(.hd)"));
