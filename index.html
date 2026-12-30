@@ -1253,13 +1253,13 @@ const mShift=(m,n)=>{const[y,mm]=m.split("-").map(Number),d=new Date(y,mm-1+n,1)
 function inMonth(t){if(!wMonth)return true;const d=(t.deadline||"").slice(0,7),dn=(t.doneAt||t.updated||"").slice(0,7);
 if(t.status==="Done")return dn===wMonth||(!t.doneAt&&d===wMonth);
 if(d===wMonth)return true;
-if(wMonth===curMonth()&&(!d||d<wMonth))return true; /* carried over + no deadline show in the current month */
+if(wMonth===curMonth()&&!d)return true; /* no deadline shows in the current month; unfinished earlier work is NOT carried over automatically */
 return false}
 function monthBar(){const cur=curMonth(),all=!wMonth,m=wMonth||cur;
 return h("div",{cls:"mbar"},h("div",{cls:"mbar-n"},h("button",{cls:"tb-ic",title:"Previous month",disabled:all||null,on:{click:()=>{wMonth=mShift(m,-1);render()}}},ic("chev",16)),h("b",{},all?"All months":mLabel(m)),h("button",{cls:"tb-ic",title:"Next month",disabled:all||null,on:{click:()=>{wMonth=mShift(m,1);render()}}},ic("chev",16))),
 !all&&m!==cur?h("button",{cls:"btn g sm",on:{click:()=>{wMonth=cur;render()}}},"This month"):"",
 h("button",{cls:"btn g sm"+(all?" on":""),on:{click:()=>{wMonth=all?cur:"";render()}}},all?"Show by month":"All months"),
-!all&&m===cur?h("span",{cls:"small"},"Includes unfinished work from earlier months"):"")}
+!all&&m===cur?(()=>{const n=tasks.filter(t=>t.status!=="Done"&&(t.deadline||"").slice(0,7)&&(t.deadline||"").slice(0,7)<m&&(!empMode()||t.owner===empName())).length;return n?h("span",{cls:"small"},n+" unfinished from earlier months are not shown here. ",h("a",{href:"#",on:{click:e=>{e.preventDefault();wMonth=mShift(m,-1);render()}}},"View")):""})():"")}
 const _vEmpHome0=vEmpHome;vEmpHome=function(){const keep=tasks;tasks=keep.filter(inMonth);let el;try{el=_vEmpHome0()}finally{tasks=keep}const top=el.querySelector(".tl-top");if(top)top.after(monthBar());return el};
 const _vMonthly0=vMonthly;vMonthly=function(){if(!empMode())return _vMonthly0();const keep=tasks,n=empName();tasks=keep.filter(t=>t.owner===n);let el;try{el=_vMonthly0()}finally{tasks=keep}const h2=el.querySelector(".mr-top h2");if(h2)h2.textContent=(repMode==="week"?"My weekly":"My monthly")+" report";const st=el.querySelectorAll(".mr-s");if(st[2])st[2].remove();if(st[3])st[3].querySelector("span").textContent="Open now";const tm=el.querySelector(".mr-team");if(tm)tm.remove();return el};
 LABEL.monthly="Reports";
@@ -1360,6 +1360,11 @@ const _render13=render;render=function(){if(xLast!==tab){xSeen=false;xLast=tab;i
 const fresh=!xSeen;
 /* a live data update must not restart the animations or cut one off */
 _render13();if(tab==="overview"&&fresh&&tasks.length)xAnimate();if(xPanel)xPaint()};
+/* v14: tasks of a future month stay hidden everywhere until that month is opened in a month list */
+const _applyPend14=applyPend;
+const futVisible=t=>{const dm=(t.deadline||"").slice(0,7);if(!dm||dm<=curMonth())return true;return(tab==="all"||tab==="person"||tab==="emp")&&(!wMonth||wMonth===dm)};
+applyPend=function(){_applyPend14();tasks=tasks.filter(futVisible)};
+const _render14=render;render=function(){if(db)applyPend();_render14()};
 (()=>{if(!window.FIREBASE_CONFIG||FIREBASE_CONFIG.apiKey.startsWith("PASTE")){$("#main").textContent="Setup needed: paste your Firebase config into firebase-config.js";return}
 firebase.initializeApp(FIREBASE_CONFIG);const a=firebase.auth();$("#out").onclick=()=>a.signOut();
 const inp=h("input",{type:"file",accept:".json",style:"display:none",on:{change:e=>e.target.files[0]&&doImport(e.target.files[0])}});document.body.append(inp);$("#imp").onclick=()=>inp.click();
